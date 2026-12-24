@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+temp_uploads/
+*.log
+node_modules/
+dist/
+model_weights/

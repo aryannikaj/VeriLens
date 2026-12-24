@@ -1,0 +1,17 @@
+excerpt,label,score
+real/biden-original,0,0.0014833192108199
+fake/biden-to-linus,1,0.0015511305537074804
+real/linus-original,0,0.001920045237056911
+fake/linus-to-margot,1,0.0012824537698179483
+real/margot-original,0,0.0011386647820472717
+fake/margot-to-musk,1,0.03359218314290047
+real/musk-original,0,0.0034985842648893595
+fake/musk-to-obama,1,0.05303426831960678
+real/obama-original,0,0.0011079582618549466
+fake/obama-to-ryan,1,0.0023673647083342075
+real/ryan-original,0,0.0014357856707647443
+fake/ryan-to-taylor,1,0.001380216097459197
+real/taylor-original,0,0.002039693295955658
+fake/taylor-to-trump,1,0.005163592752069235
+real/trump-original,0,0.004619489889591932
+fake/trump-to-biden,1,0.0036328218411654234

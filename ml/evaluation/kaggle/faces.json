@@ -1,0 +1,66 @@
+{
+  "Validationcurrent": {
+    "total": 80,
+    "matrix": [
+      [
+        19,
+        18
+      ],
+      [
+        14,
+        18
+      ]
+    ],
+    "auc": 0.5709459459459458,
+    "decisions": 52,
+    "correct": 31
+  },
+  "Validationcandidate": {
+    "total": 80,
+    "matrix": [
+      [
+        32,
+        5
+      ],
+      [
+        7,
+        25
+      ]
+    ],
+    "auc": 0.8505067567567567,
+    "decisions": 60,
+    "correct": 49
+  },
+  "Testcurrent": {
+    "total": 120,
+    "matrix": [
+      [
+        32,
+        19
+      ],
+      [
+        30,
+        21
+      ]
+    ],
+    "auc": 0.4886582083813918,
+    "decisions": 70,
+    "correct": 36
+  },
+  "Testcandidate": {
+    "total": 120,
+    "matrix": [
+      [
+        41,
+        10
+      ],
+      [
+        9,
+        42
+      ]
+    ],
+    "auc": 0.883121876201461,
+    "decisions": 88,
+    "correct": 74
+  }
+}

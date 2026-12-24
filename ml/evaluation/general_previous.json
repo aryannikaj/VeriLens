@@ -1,0 +1,14 @@
+{
+  "id": "dima806/ai_vs_human_generated_image_detection",
+  "revision": "341594f2b003d185db789becf48a2286c177b926",
+  "license": "apache-2.0",
+  "size": 343223968,
+  "sha256": {
+    "config.json": "a6b823b653ca6cd132c7829dd6d38e6db84f19654c6d56b4c6f54f277a4b8d30",
+    "preprocessor_config.json": "445c77049d082004aa07593344d5e1f521f1198228bf586196f70ce7ae021414",
+    "README.md": "354b351e42db23aa2d7e862f200920ef371960f13a9f05cd3f9bcdbd15fad358",
+    "model.safetensors": "41a2a128a577dc23dc95d9857899398a9a674e263779438513cb58c1ca84661a"
+  },
+  "positive": "AI-generated",
+  "negative": "human"
+}

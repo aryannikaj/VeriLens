@@ -1,0 +1,205 @@
+{
+  "model": "shunda012/vit-deepfake-detector",
+  "revision": "2e4603843cfc4f3458cfe3f672cdb22869c89a3e",
+  "device": "cpu",
+  "dataset": "portrait-pilot-v1",
+  "thresholds": [
+    0.2,
+    0.8
+  ],
+  "variants": {
+    "baseline": {
+      "total": 8,
+      "scored": 8,
+      "no_face": 0,
+      "binary_threshold": 0.5,
+      "confusion_matrix": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "accuracy": 0.375,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.1875,
+      "false_positive_rate": 0.25,
+      "false_negative_rate": 1.0,
+      "inconclusive_rate": 0.125,
+      "coverage": 0.875,
+      "selective_accuracy": 0.42857142857142855
+    },
+    "jpeg65": {
+      "total": 8,
+      "scored": 8,
+      "no_face": 0,
+      "binary_threshold": 0.5,
+      "confusion_matrix": [
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "accuracy": 0.625,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285714,
+      "roc_auc": 0.875,
+      "false_positive_rate": 0.25,
+      "false_negative_rate": 0.5,
+      "inconclusive_rate": 0.25,
+      "coverage": 0.75,
+      "selective_accuracy": 0.8333333333333334
+    },
+    "resize512": {
+      "total": 8,
+      "scored": 8,
+      "no_face": 0,
+      "binary_threshold": 0.5,
+      "confusion_matrix": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.3333333333333333,
+      "roc_auc": 0.1875,
+      "false_positive_rate": 0.25,
+      "false_negative_rate": 0.75,
+      "inconclusive_rate": 0.125,
+      "coverage": 0.875,
+      "selective_accuracy": 0.42857142857142855
+    },
+    "resize256": {
+      "total": 8,
+      "scored": 8,
+      "no_face": 0,
+      "binary_threshold": 0.5,
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "accuracy": 0.625,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "roc_auc": 0.25,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.75,
+      "inconclusive_rate": 0.0,
+      "coverage": 1.0,
+      "selective_accuracy": 0.625
+    },
+    "blur1": {
+      "total": 8,
+      "scored": 8,
+      "no_face": 0,
+      "binary_threshold": 0.5,
+      "confusion_matrix": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.3333333333333333,
+      "roc_auc": 0.375,
+      "false_positive_rate": 0.25,
+      "false_negative_rate": 0.75,
+      "inconclusive_rate": 0.125,
+      "coverage": 0.875,
+      "selective_accuracy": 0.5714285714285714
+    },
+    "center90": {
+      "total": 8,
+      "scored": 7,
+      "no_face": 1,
+      "binary_threshold": 0.5,
+      "confusion_matrix": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "accuracy": 0.2857142857142857,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.16666666666666669,
+      "false_positive_rate": 0.3333333333333333,
+      "false_negative_rate": 1.0,
+      "inconclusive_rate": 0.25,
+      "coverage": 0.75,
+      "selective_accuracy": 0.3333333333333333
+    }
+  },
+  "paired_vs_baseline": {
+    "jpeg65": {
+      "common_scored": 8,
+      "lost_scores": 0,
+      "accuracy_change": 0.25,
+      "mean_absolute_score_change": 0.2769796486245468,
+      "classification_changes": 4
+    },
+    "resize512": {
+      "common_scored": 8,
+      "lost_scores": 0,
+      "accuracy_change": 0.125,
+      "mean_absolute_score_change": 0.037416179897263646,
+      "classification_changes": 0
+    },
+    "resize256": {
+      "common_scored": 8,
+      "lost_scores": 0,
+      "accuracy_change": 0.25,
+      "mean_absolute_score_change": 0.17084261786658317,
+      "classification_changes": 2
+    },
+    "blur1": {
+      "common_scored": 8,
+      "lost_scores": 0,
+      "accuracy_change": 0.125,
+      "mean_absolute_score_change": 0.13340950943529606,
+      "classification_changes": 2
+    },
+    "center90": {
+      "common_scored": 7,
+      "lost_scores": 1,
+      "accuracy_change": 0.0,
+      "mean_absolute_score_change": 0.10819209832698107,
+      "classification_changes": 3
+    }
+  }
+}
