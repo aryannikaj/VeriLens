@@ -13,6 +13,20 @@
     "positive": "ai",
     "negative": "hum"
   },
+  "sdxl": {
+    "id": "Organika/sdxl-detector",
+    "revision": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+    "license": "cc-by-nc-3.0",
+    "size": 347498816,
+    "sha256": {
+      "config.json": "731cf7e077d0176022a89c542169bbee58a0b77ad7311d77deb1c5720c2ab6c2",
+      "preprocessor_config.json": "5f37dd312775083c2ca1bd85b5935989cb128eb7f803aae5ba88381e4a4786b5",
+      "README.md": "dd47998a64d2155bcd9b6a4034d1ae4ecbf413342dbeb735f273e51cd8a58276",
+      "model.safetensors": "f8809f67fbbf4b455b13aaebf2bfc90192e7c6c881fd8efce0eb51fba9a06e5c"
+    },
+    "positive": "artificial",
+    "negative": "human"
+  },
   "facial": {
     "id": "shunda012/vit-deepfake-detector",
     "revision": "2e4603843cfc4f3458cfe3f672cdb22869c89a3e",

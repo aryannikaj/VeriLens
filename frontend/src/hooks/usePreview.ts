@@ -6,12 +6,6 @@ async function inspect(file: File, url: string, m: Module) {
     throw Error("Unsupported file. Choose " + m.formats + ".");
   if (!file.size || file.size > m.mb! * 1024 ** 2)
     throw Error("Choose a nonempty file up to " + m.mb + " MB.");
-  if (m.name === "Document") {
-    const head = await file.slice(0, 5).text();
-    if (ext === "PDF" ? !head.startsWith("%PDF-") : !head.startsWith("PK"))
-      throw Error("Invalid document format.");
-    return ext;
-  }
   if (!m.seconds) {
     const img = new Image();
     img.src = url;
@@ -22,7 +16,7 @@ async function inspect(file: File, url: string, m: Module) {
     }
     return img.naturalWidth + " × " + img.naturalHeight;
   }
-  const media = document.createElement(m.name === "Audio" ? "audio" : "video");
+  const media = document.createElement("video");
   try {
     await new Promise<void>((resolve, reject) => {
       const timer = setTimeout(
@@ -48,8 +42,6 @@ async function inspect(file: File, url: string, m: Module) {
       throw Error("Duration unavailable. Choose another file.");
     if (media.duration > m.seconds)
       throw Error("Maximum duration is " + m.seconds + " seconds.");
-    if (m.name === "Audio" && media.duration < 2.5)
-      throw Error("Choose at least 2.5 seconds of speech.");
     if (media instanceof HTMLVideoElement && !media.videoWidth)
       throw Error("No video track found.");
     return (

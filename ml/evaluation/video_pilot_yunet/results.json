@@ -1,0 +1,158 @@
+{
+  "training_clips": 32,
+  "training_frames": 318,
+  "scores": [
+    {
+      "clip": "05__talking_against_wall",
+      "label": 0,
+      "usable": 10,
+      "original": 0.303341269493103,
+      "probe": 0.008961353451013565
+    },
+    {
+      "clip": "05_08__talking_against_wall__PRBCE28Z",
+      "label": 1,
+      "usable": 10,
+      "original": 0.7782503366470337,
+      "probe": 0.4259285032749176
+    },
+    {
+      "clip": "06__outside_talking_pan_laughing",
+      "label": 0,
+      "usable": 9,
+      "original": 0.9870548248291016,
+      "probe": 0.5258592367172241
+    },
+    {
+      "clip": "06_12__outside_talking_pan_laughing__3K21NFNM",
+      "label": 1,
+      "usable": 10,
+      "original": 0.9860278367996216,
+      "probe": 0.6843224167823792
+    },
+    {
+      "clip": "06__podium_speech_happy",
+      "label": 0,
+      "usable": 10,
+      "original": 0.39688345789909363,
+      "probe": 0.11025641858577728
+    },
+    {
+      "clip": "06_12__podium_speech_happy__0VR4Y891",
+      "label": 1,
+      "usable": 10,
+      "original": 0.9817142486572266,
+      "probe": 0.9754888415336609
+    },
+    {
+      "clip": "06__outside_talking_still_laughing",
+      "label": 0,
+      "usable": 10,
+      "original": 0.9821211099624634,
+      "probe": 0.8886405229568481
+    },
+    {
+      "clip": "06_15__outside_talking_still_laughing__QRCD27P8",
+      "label": 1,
+      "usable": 10,
+      "original": 0.9915976524353027,
+      "probe": 0.9094306826591492
+    },
+    {
+      "clip": "07__outside_talking_still_laughing",
+      "label": 0,
+      "usable": 10,
+      "original": 0.9689269065856934,
+      "probe": 0.25034695863723755
+    },
+    {
+      "clip": "07_06__outside_talking_still_laughing__NMGYPBXE",
+      "label": 1,
+      "usable": 10,
+      "original": 0.9884502291679382,
+      "probe": 0.7816113233566284
+    },
+    {
+      "clip": "07__talking_against_wall",
+      "label": 0,
+      "usable": 10,
+      "original": 0.026391278952360153,
+      "probe": 0.03105272352695465
+    },
+    {
+      "clip": "07_14__talking_against_wall__P9QFO50U",
+      "label": 1,
+      "usable": 10,
+      "original": 0.188448965549469,
+      "probe": 0.3125622272491455
+    },
+    {
+      "clip": "08__podium_speech_happy",
+      "label": 0,
+      "usable": 10,
+      "original": 0.6759816408157349,
+      "probe": 0.07567261904478073
+    },
+    {
+      "clip": "08_16__podium_speech_happy__8Q7JCS95",
+      "label": 1,
+      "usable": 10,
+      "original": 0.933820366859436,
+      "probe": 0.3528430759906769
+    },
+    {
+      "clip": "09__outside_talking_pan_laughing",
+      "label": 0,
+      "usable": 10,
+      "original": 0.9757494926452637,
+      "probe": 0.4554108679294586
+    },
+    {
+      "clip": "09_13__outside_talking_pan_laughing__LPT427RY",
+      "label": 1,
+      "usable": 10,
+      "original": 0.9847464561462402,
+      "probe": 0.9641495943069458
+    },
+    {
+      "clip": "10__kitchen_still",
+      "label": 0,
+      "usable": 10,
+      "original": 0.12729398906230927,
+      "probe": 0.060839999467134476
+    },
+    {
+      "clip": "10_19__kitchen_still__IDX76N5R",
+      "label": 1,
+      "usable": 10,
+      "original": 0.748685359954834,
+      "probe": 0.8705226182937622
+    }
+  ],
+  "original": {
+    "matrix": [
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    "auc": 0.7160493827160495
+  },
+  "probe": {
+    "matrix": [
+      [
+        7,
+        2
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "auc": 0.8518518518518519
+  }
+}

@@ -40,8 +40,7 @@ def run(name, args, timeout, kind="video"):
         raise Problem(503, f"{kind.upper()}_TOOLS_UNAVAILABLE", SETUP) from None
     if result.returncode:
         raise Problem(422, f"INVALID_{kind.upper()}",
-                      "Cannot decode this recording. Try WAV, MP3 or FLAC." if kind == "audio"
-                      else "Cannot read this video. Try a valid MP4 or WebM.")
+                      "Cannot read this video. Try a valid MP4 or WebM.")
     return result.stdout
 
 

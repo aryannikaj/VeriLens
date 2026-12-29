@@ -29,12 +29,4 @@ with (local/"unique_images.csv").open("w",newline="") as f:
         if len(group)==1:
             writer.writerow([digest,*group[0]])
 print(stats,flush=True)
-with ZipFile(data/"DEEP-VOICE.zip") as z:
-    if sum(i.file_size for i in z.infolist())>6_000_000_000:
-        raise ValueError("Audio archive larger than expected")
-    bad=z.testzip()
-    if bad is not None:
-        raise ValueError(bad)
-    stats["audio_counts"]=dict(Counter(i.filename.split("/")[-2] for i in z.infolist()
-                                      if i.filename.endswith(".wav")))
 (local/"archive_audit.json").write_text(json.dumps(stats,indent=2))

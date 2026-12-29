@@ -1,0 +1,1996 @@
+{
+  "metrics": {
+    "general": {
+      "scored": 18,
+      "matrix_at_half": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "auc": 0.5185185185185186
+    },
+    "facial": {
+      "scored": 18,
+      "matrix_at_half": [
+        [
+          4,
+          5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "auc": 0.7160493827160495
+    }
+  },
+  "clips": [
+    {
+      "clip": "05__talking_against_wall.mp4",
+      "label": 0,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.9999518394470215,
+          "facial_score": 0.037887394428253174,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.001728738541714847,
+          "timestamp_seconds": 0.0,
+          "score": 0.9999518394470215
+        },
+        {
+          "general_score": 0.9999430179595947,
+          "facial_score": 0.1963234841823578,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.009949994273483753,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9999430179595947
+        },
+        {
+          "general_score": 0.9999154806137085,
+          "facial_score": 0.28997427225112915,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.013175830245018005,
+          "timestamp_seconds": 1.625,
+          "score": 0.9999154806137085
+        },
+        {
+          "general_score": 0.9999327659606934,
+          "facial_score": 0.34807226061820984,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.09989921003580093,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9999327659606934
+        },
+        {
+          "general_score": 0.9998890161514282,
+          "facial_score": 0.6542646288871765,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.09213283658027649,
+          "timestamp_seconds": 3.25,
+          "score": 0.9998890161514282
+        },
+        {
+          "general_score": 0.9999136924743652,
+          "facial_score": 0.7212509512901306,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.1754276603460312,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9999136924743652
+        },
+        {
+          "general_score": 0.9999017715454102,
+          "facial_score": 0.2320622056722641,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.02618192695081234,
+          "timestamp_seconds": 4.875,
+          "score": 0.9999017715454102
+        },
+        {
+          "general_score": 0.9999393224716187,
+          "facial_score": 0.1501794457435608,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.011737081222236156,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9999393224716187
+        },
+        {
+          "general_score": 0.9999409914016724,
+          "facial_score": 0.0350150503218174,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.0008993988740257919,
+          "timestamp_seconds": 6.5,
+          "score": 0.9999409914016724
+        },
+        {
+          "general_score": 0.9999444484710693,
+          "facial_score": 0.36838293075561523,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.03239376097917557,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9999444484710693
+        }
+      ],
+      "general": 0.9999272346496582,
+      "facial": 0.30334126241505144
+    },
+    {
+      "clip": "05_08__talking_against_wall__PRBCE28Z.mp4",
+      "label": 1,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.99992835521698,
+          "facial_score": 0.3909941613674164,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.46592164039611816,
+          "timestamp_seconds": 0.0,
+          "score": 0.99992835521698
+        },
+        {
+          "general_score": 0.9999175071716309,
+          "facial_score": 0.4472745358943939,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.6073331236839294,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9999175071716309
+        },
+        {
+          "general_score": 0.9999098777770996,
+          "facial_score": 0.8647275567054749,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9289470314979553,
+          "timestamp_seconds": 1.625,
+          "score": 0.9999098777770996
+        },
+        {
+          "general_score": 0.9999268054962158,
+          "facial_score": 0.8959977030754089,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9848185777664185,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9999268054962158
+        },
+        {
+          "general_score": 0.9999220371246338,
+          "facial_score": 0.9808918833732605,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.8923443555831909,
+          "timestamp_seconds": 3.25,
+          "score": 0.9999220371246338
+        },
+        {
+          "general_score": 0.9999219179153442,
+          "facial_score": 0.6195197105407715,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.6888195872306824,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9999219179153442
+        },
+        {
+          "general_score": 0.9998997449874878,
+          "facial_score": 0.9246943593025208,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9951316118240356,
+          "timestamp_seconds": 4.875,
+          "score": 0.9998997449874878
+        },
+        {
+          "general_score": 0.9999414682388306,
+          "facial_score": 0.8998844623565674,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9977853298187256,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9999414682388306
+        },
+        {
+          "general_score": 0.999930739402771,
+          "facial_score": 0.812768816947937,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9668900966644287,
+          "timestamp_seconds": 6.5,
+          "score": 0.999930739402771
+        },
+        {
+          "general_score": 0.9999502897262573,
+          "facial_score": 0.9457501173019409,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9993357062339783,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9999502897262573
+        }
+      ],
+      "general": 0.9999248743057251,
+      "facial": 0.7782503306865692
+    },
+    {
+      "clip": "06__outside_talking_pan_laughing.mp4",
+      "label": 0,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.0010276834946125746,
+          "facial_score": null,
+          "faces_analyzed": 0,
+          "general_status": "scored",
+          "facial_status": "no_face",
+          "swap_score": null,
+          "timestamp_seconds": 0.0,
+          "score": 0.0010276834946125746
+        },
+        {
+          "general_score": 0.0017502809641882777,
+          "facial_score": 0.9848388433456421,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.5752395391464233,
+          "timestamp_seconds": 0.833333,
+          "score": 0.0017502809641882777
+        },
+        {
+          "general_score": 0.005036990623921156,
+          "facial_score": 0.9814831614494324,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.46934735774993896,
+          "timestamp_seconds": 1.625,
+          "score": 0.005036990623921156
+        },
+        {
+          "general_score": 0.990400493144989,
+          "facial_score": 0.9834017753601074,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.6502400636672974,
+          "timestamp_seconds": 2.458333,
+          "score": 0.990400493144989
+        },
+        {
+          "general_score": 0.9878706336021423,
+          "facial_score": 0.9878450036048889,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.8600006699562073,
+          "timestamp_seconds": 3.25,
+          "score": 0.9878706336021423
+        },
+        {
+          "general_score": 0.9940898418426514,
+          "facial_score": 0.9908930063247681,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.4742409884929657,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9940898418426514
+        },
+        {
+          "general_score": 0.2834526598453522,
+          "facial_score": 0.9916917085647583,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.16950388252735138,
+          "timestamp_seconds": 4.875,
+          "score": 0.2834526598453522
+        },
+        {
+          "general_score": 0.958229124546051,
+          "facial_score": 0.9875940680503845,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.5013088583946228,
+          "timestamp_seconds": 5.666667,
+          "score": 0.958229124546051
+        },
+        {
+          "general_score": 0.9984807372093201,
+          "facial_score": 0.9882501363754272,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9313727617263794,
+          "timestamp_seconds": 6.5,
+          "score": 0.9984807372093201
+        },
+        {
+          "general_score": 0.9966734647750854,
+          "facial_score": 0.9874961376190186,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.910236656665802,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9966734647750854
+        }
+      ],
+      "general": 0.6217011910048313,
+      "facial": 0.9870548711882697
+    },
+    {
+      "clip": "06_12__outside_talking_pan_laughing__3K21NFNM.mp4",
+      "label": 1,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.0012860745191574097,
+          "facial_score": 0.9917150139808655,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.7733805179595947,
+          "timestamp_seconds": 0.0,
+          "score": 0.0012860745191574097
+        },
+        {
+          "general_score": 0.001834394526667893,
+          "facial_score": 0.9922459721565247,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.4822717607021332,
+          "timestamp_seconds": 0.833333,
+          "score": 0.001834394526667893
+        },
+        {
+          "general_score": 0.2795877754688263,
+          "facial_score": 0.9892472624778748,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9704217314720154,
+          "timestamp_seconds": 1.625,
+          "score": 0.2795877754688263
+        },
+        {
+          "general_score": 0.9963176250457764,
+          "facial_score": 0.9904786348342896,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9877443909645081,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9963176250457764
+        },
+        {
+          "general_score": 0.9882715344429016,
+          "facial_score": 0.9645879864692688,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9770036339759827,
+          "timestamp_seconds": 3.25,
+          "score": 0.9882715344429016
+        },
+        {
+          "general_score": 0.9977709054946899,
+          "facial_score": 0.9896566867828369,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9961736798286438,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9977709054946899
+        },
+        {
+          "general_score": 0.9839763641357422,
+          "facial_score": 0.9834074378013611,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.7211337685585022,
+          "timestamp_seconds": 4.875,
+          "score": 0.9839763641357422
+        },
+        {
+          "general_score": 0.9974169731140137,
+          "facial_score": 0.9850642085075378,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9875498414039612,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9974169731140137
+        },
+        {
+          "general_score": 0.9981250166893005,
+          "facial_score": 0.9883418679237366,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.8616759181022644,
+          "timestamp_seconds": 6.5,
+          "score": 0.9981250166893005
+        },
+        {
+          "general_score": 0.9981846213340759,
+          "facial_score": 0.9855330586433411,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9372057318687439,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9981846213340759
+        }
+      ],
+      "general": 0.7242771284771152,
+      "facial": 0.9860278129577636
+    },
+    {
+      "clip": "06__podium_speech_happy.mp4",
+      "label": 0,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.9999006986618042,
+          "facial_score": 0.2503860890865326,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.06961899995803833,
+          "timestamp_seconds": 0.0,
+          "score": 0.9999006986618042
+        },
+        {
+          "general_score": 0.9999351501464844,
+          "facial_score": 0.2709091603755951,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.029626287519931793,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9999351501464844
+        },
+        {
+          "general_score": 0.9999054670333862,
+          "facial_score": 0.1782325953245163,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.04074539616703987,
+          "timestamp_seconds": 1.625,
+          "score": 0.9999054670333862
+        },
+        {
+          "general_score": 0.9999306201934814,
+          "facial_score": 0.6265523433685303,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.025125082582235336,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9999306201934814
+        },
+        {
+          "general_score": 0.9999220371246338,
+          "facial_score": 0.7775899767875671,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.0320584811270237,
+          "timestamp_seconds": 3.25,
+          "score": 0.9999220371246338
+        },
+        {
+          "general_score": 0.9999369382858276,
+          "facial_score": 0.27167370915412903,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.00751421507447958,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9999369382858276
+        },
+        {
+          "general_score": 0.9999172687530518,
+          "facial_score": 0.3260832130908966,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.02280544675886631,
+          "timestamp_seconds": 4.875,
+          "score": 0.9999172687530518
+        },
+        {
+          "general_score": 0.9999136924743652,
+          "facial_score": 0.45398426055908203,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.055051423609256744,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9999136924743652
+        },
+        {
+          "general_score": 0.9998738765716553,
+          "facial_score": 0.13084059953689575,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.031052835285663605,
+          "timestamp_seconds": 6.5,
+          "score": 0.9998738765716553
+        },
+        {
+          "general_score": 0.9999418258666992,
+          "facial_score": 0.6825827360153198,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.017162129282951355,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9999418258666992
+        }
+      ],
+      "general": 0.9999177575111389,
+      "facial": 0.39688346832990645
+    },
+    {
+      "clip": "06_12__podium_speech_happy__0VR4Y891.mp4",
+      "label": 1,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.999816358089447,
+          "facial_score": 0.977297306060791,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.999935507774353,
+          "timestamp_seconds": 0.0,
+          "score": 0.999816358089447
+        },
+        {
+          "general_score": 0.9998934268951416,
+          "facial_score": 0.9801093339920044,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9999265670776367,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9998934268951416
+        },
+        {
+          "general_score": 0.999879002571106,
+          "facial_score": 0.9665727019309998,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9995831847190857,
+          "timestamp_seconds": 1.625,
+          "score": 0.999879002571106
+        },
+        {
+          "general_score": 0.9999198913574219,
+          "facial_score": 0.9777536392211914,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9989506006240845,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9999198913574219
+        },
+        {
+          "general_score": 0.9999059438705444,
+          "facial_score": 0.988824188709259,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9961762428283691,
+          "timestamp_seconds": 3.25,
+          "score": 0.9999059438705444
+        },
+        {
+          "general_score": 0.9999169111251831,
+          "facial_score": 0.9854543209075928,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9999743700027466,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9999169111251831
+        },
+        {
+          "general_score": 0.9998652935028076,
+          "facial_score": 0.9827297925949097,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9995693564414978,
+          "timestamp_seconds": 4.875,
+          "score": 0.9998652935028076
+        },
+        {
+          "general_score": 0.9998668432235718,
+          "facial_score": 0.9819689393043518,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9970465302467346,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9998668432235718
+        },
+        {
+          "general_score": 0.999795138835907,
+          "facial_score": 0.9863302707672119,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9996153116226196,
+          "timestamp_seconds": 6.5,
+          "score": 0.999795138835907
+        },
+        {
+          "general_score": 0.9999240636825562,
+          "facial_score": 0.9901018142700195,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9836143255233765,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9999240636825562
+        }
+      ],
+      "general": 0.9998782873153687,
+      "facial": 0.9817142307758331
+    },
+    {
+      "clip": "06__outside_talking_still_laughing.mp4",
+      "label": 0,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.9983745813369751,
+          "facial_score": 0.9916208982467651,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9299883246421814,
+          "timestamp_seconds": 0.0,
+          "score": 0.9983745813369751
+        },
+        {
+          "general_score": 0.9978821873664856,
+          "facial_score": 0.9792627096176147,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.600637674331665,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9978821873664856
+        },
+        {
+          "general_score": 0.998078465461731,
+          "facial_score": 0.9908748865127563,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.7748550176620483,
+          "timestamp_seconds": 1.625,
+          "score": 0.998078465461731
+        },
+        {
+          "general_score": 0.9975712895393372,
+          "facial_score": 0.9767128825187683,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.895699679851532,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9975712895393372
+        },
+        {
+          "general_score": 0.9984493255615234,
+          "facial_score": 0.9786770343780518,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.6058614253997803,
+          "timestamp_seconds": 3.25,
+          "score": 0.9984493255615234
+        },
+        {
+          "general_score": 0.9980993866920471,
+          "facial_score": 0.9782760739326477,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.793594479560852,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9980993866920471
+        },
+        {
+          "general_score": 0.9959046244621277,
+          "facial_score": 0.9786038398742676,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.981403112411499,
+          "timestamp_seconds": 4.875,
+          "score": 0.9959046244621277
+        },
+        {
+          "general_score": 0.9975162744522095,
+          "facial_score": 0.9888226985931396,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.8996002078056335,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9975162744522095
+        },
+        {
+          "general_score": 0.9272670745849609,
+          "facial_score": 0.9720011353492737,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9576067328453064,
+          "timestamp_seconds": 6.5,
+          "score": 0.9272670745849609
+        },
+        {
+          "general_score": 0.2871297001838684,
+          "facial_score": 0.9863587021827698,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9960402250289917,
+          "timestamp_seconds": 7.291667,
+          "score": 0.2871297001838684
+        }
+      ],
+      "general": 0.9196272909641265,
+      "facial": 0.9821210861206054
+    },
+    {
+      "clip": "06_15__outside_talking_still_laughing__QRCD27P8.mp4",
+      "label": 1,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.9982398748397827,
+          "facial_score": 0.992438793182373,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9615931510925293,
+          "timestamp_seconds": 0.0,
+          "score": 0.9982398748397827
+        },
+        {
+          "general_score": 0.9983019828796387,
+          "facial_score": 0.9917489290237427,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.98421311378479,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9983019828796387
+        },
+        {
+          "general_score": 0.9974175691604614,
+          "facial_score": 0.9925780892372131,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9700142741203308,
+          "timestamp_seconds": 1.625,
+          "score": 0.9974175691604614
+        },
+        {
+          "general_score": 0.997945249080658,
+          "facial_score": 0.9897510409355164,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9662120938301086,
+          "timestamp_seconds": 2.458333,
+          "score": 0.997945249080658
+        },
+        {
+          "general_score": 0.997982382774353,
+          "facial_score": 0.9916533827781677,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9344753623008728,
+          "timestamp_seconds": 3.25,
+          "score": 0.997982382774353
+        },
+        {
+          "general_score": 0.9979161620140076,
+          "facial_score": 0.9903606176376343,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9779611229896545,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9979161620140076
+        },
+        {
+          "general_score": 0.9978840947151184,
+          "facial_score": 0.99204421043396,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.8891689777374268,
+          "timestamp_seconds": 4.875,
+          "score": 0.9978840947151184
+        },
+        {
+          "general_score": 0.9971261620521545,
+          "facial_score": 0.9919819235801697,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.6180045008659363,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9971261620521545
+        },
+        {
+          "general_score": 0.6166025996208191,
+          "facial_score": 0.9928246736526489,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.8678812980651855,
+          "timestamp_seconds": 6.5,
+          "score": 0.6166025996208191
+        },
+        {
+          "general_score": 0.8443259596824646,
+          "facial_score": 0.9905946254730225,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.3849071264266968,
+          "timestamp_seconds": 7.291667,
+          "score": 0.8443259596824646
+        }
+      ],
+      "general": 0.9443742036819458,
+      "facial": 0.9915976285934448
+    },
+    {
+      "clip": "07__outside_talking_still_laughing.mp4",
+      "label": 0,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.8898895382881165,
+          "facial_score": 0.967923104763031,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.009186703711748123,
+          "timestamp_seconds": 0.0,
+          "score": 0.8898895382881165
+        },
+        {
+          "general_score": 0.9805915951728821,
+          "facial_score": 0.9744732975959778,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.02868860960006714,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9805915951728821
+        },
+        {
+          "general_score": 0.9954063892364502,
+          "facial_score": 0.8932446837425232,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.07106779515743256,
+          "timestamp_seconds": 1.625,
+          "score": 0.9954063892364502
+        },
+        {
+          "general_score": 0.9988905787467957,
+          "facial_score": 0.9846375584602356,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.009316185489296913,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9988905787467957
+        },
+        {
+          "general_score": 0.9986024498939514,
+          "facial_score": 0.9810918569564819,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.007245024666190147,
+          "timestamp_seconds": 3.25,
+          "score": 0.9986024498939514
+        },
+        {
+          "general_score": 0.9988096952438354,
+          "facial_score": 0.9765585660934448,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.004662523977458477,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9988096952438354
+        },
+        {
+          "general_score": 0.9990115165710449,
+          "facial_score": 0.9896775484085083,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.826483964920044,
+          "timestamp_seconds": 4.875,
+          "score": 0.9990115165710449
+        },
+        {
+          "general_score": 0.9984503984451294,
+          "facial_score": 0.9873647093772888,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9357233047485352,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9984503984451294
+        },
+        {
+          "general_score": 0.998759388923645,
+          "facial_score": 0.967413067817688,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.5834604501724243,
+          "timestamp_seconds": 6.5,
+          "score": 0.998759388923645
+        },
+        {
+          "general_score": 0.9984031319618225,
+          "facial_score": 0.9668846130371094,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.1682405322790146,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9984031319618225
+        }
+      ],
+      "general": 0.9856814682483673,
+      "facial": 0.9689269006252289
+    },
+    {
+      "clip": "07_06__outside_talking_still_laughing__NMGYPBXE.mp4",
+      "label": 1,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.9817134737968445,
+          "facial_score": 0.9890700578689575,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.10766938328742981,
+          "timestamp_seconds": 0.0,
+          "score": 0.9817134737968445
+        },
+        {
+          "general_score": 0.9908843636512756,
+          "facial_score": 0.9858402013778687,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.5530973076820374,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9908843636512756
+        },
+        {
+          "general_score": 0.9955641031265259,
+          "facial_score": 0.9691813588142395,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.2493404895067215,
+          "timestamp_seconds": 1.625,
+          "score": 0.9955641031265259
+        },
+        {
+          "general_score": 0.9988553524017334,
+          "facial_score": 0.9933340549468994,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.44357311725616455,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9988553524017334
+        },
+        {
+          "general_score": 0.998310923576355,
+          "facial_score": 0.9922798871994019,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.978482186794281,
+          "timestamp_seconds": 3.25,
+          "score": 0.998310923576355
+        },
+        {
+          "general_score": 0.9987713694572449,
+          "facial_score": 0.9908796548843384,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9483683109283447,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9987713694572449
+        },
+        {
+          "general_score": 0.9989349246025085,
+          "facial_score": 0.9914634823799133,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9871877431869507,
+          "timestamp_seconds": 4.875,
+          "score": 0.9989349246025085
+        },
+        {
+          "general_score": 0.9980992674827576,
+          "facial_score": 0.9909200668334961,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9854335784912109,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9980992674827576
+        },
+        {
+          "general_score": 0.9984503984451294,
+          "facial_score": 0.9908291101455688,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9936060905456543,
+          "timestamp_seconds": 6.5,
+          "score": 0.9984503984451294
+        },
+        {
+          "general_score": 0.9982039928436279,
+          "facial_score": 0.9907044768333435,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.29781147837638855,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9982039928436279
+        }
+      ],
+      "general": 0.9957788169384003,
+      "facial": 0.9884502351284027
+    },
+    {
+      "clip": "07__talking_against_wall.mp4",
+      "label": 0,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.999934196472168,
+          "facial_score": 0.023559432476758957,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.017373889684677124,
+          "timestamp_seconds": 0.0,
+          "score": 0.999934196472168
+        },
+        {
+          "general_score": 0.9998452663421631,
+          "facial_score": 0.023977307602763176,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.00812044832855463,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9998452663421631
+        },
+        {
+          "general_score": 0.9999008178710938,
+          "facial_score": 0.03559013083577156,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.02557186596095562,
+          "timestamp_seconds": 1.625,
+          "score": 0.9999008178710938
+        },
+        {
+          "general_score": 0.9997450709342957,
+          "facial_score": 0.02597951330244541,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.00945092923939228,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9997450709342957
+        },
+        {
+          "general_score": 0.9998338222503662,
+          "facial_score": 0.023314734920859337,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.010717533528804779,
+          "timestamp_seconds": 3.25,
+          "score": 0.9998338222503662
+        },
+        {
+          "general_score": 0.9996483325958252,
+          "facial_score": 0.033355407416820526,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.015501778572797775,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9996483325958252
+        },
+        {
+          "general_score": 0.9998791217803955,
+          "facial_score": 0.021902095526456833,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.010781378485262394,
+          "timestamp_seconds": 4.875,
+          "score": 0.9998791217803955
+        },
+        {
+          "general_score": 0.9998459815979004,
+          "facial_score": 0.033300209790468216,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.01828058250248432,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9998459815979004
+        },
+        {
+          "general_score": 0.9998828172683716,
+          "facial_score": 0.01785546913743019,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.010534854605793953,
+          "timestamp_seconds": 6.5,
+          "score": 0.9998828172683716
+        },
+        {
+          "general_score": 0.999841570854187,
+          "facial_score": 0.025078512728214264,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.014566217549145222,
+          "timestamp_seconds": 7.291667,
+          "score": 0.999841570854187
+        }
+      ],
+      "general": 0.9998356997966766,
+      "facial": 0.02639128137379885
+    },
+    {
+      "clip": "07_14__talking_against_wall__P9QFO50U.mp4",
+      "label": 1,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.9999256134033203,
+          "facial_score": 0.08924447745084763,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.32211437821388245,
+          "timestamp_seconds": 0.0,
+          "score": 0.9999256134033203
+        },
+        {
+          "general_score": 0.9999088048934937,
+          "facial_score": 0.07340896874666214,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.21377430856227875,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9999088048934937
+        },
+        {
+          "general_score": 0.9998931884765625,
+          "facial_score": 0.2788432836532593,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.16224221885204315,
+          "timestamp_seconds": 1.625,
+          "score": 0.9998931884765625
+        },
+        {
+          "general_score": 0.9999603033065796,
+          "facial_score": 0.7089259028434753,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.31563329696655273,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9999603033065796
+        },
+        {
+          "general_score": 0.9996497631072998,
+          "facial_score": 0.42928528785705566,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.8971810936927795,
+          "timestamp_seconds": 3.25,
+          "score": 0.9996497631072998
+        },
+        {
+          "general_score": 0.9999158382415771,
+          "facial_score": 0.024515852332115173,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.02683241292834282,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9999158382415771
+        },
+        {
+          "general_score": 0.999896764755249,
+          "facial_score": 0.029908612370491028,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.0456419512629509,
+          "timestamp_seconds": 4.875,
+          "score": 0.999896764755249
+        },
+        {
+          "general_score": 0.9998962879180908,
+          "facial_score": 0.050023242831230164,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.16237500309944153,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9998962879180908
+        },
+        {
+          "general_score": 0.999863862991333,
+          "facial_score": 0.13869519531726837,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.3356776237487793,
+          "timestamp_seconds": 6.5,
+          "score": 0.999863862991333
+        },
+        {
+          "general_score": 0.9998660087585449,
+          "facial_score": 0.06163877248764038,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.02458484098315239,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9998660087585449
+        }
+      ],
+      "general": 0.999877643585205,
+      "facial": 0.1884489595890045
+    },
+    {
+      "clip": "08__podium_speech_happy.mp4",
+      "label": 0,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.9999853372573853,
+          "facial_score": 0.491658091545105,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.16559761762619019,
+          "timestamp_seconds": 0.0,
+          "score": 0.9999853372573853
+        },
+        {
+          "general_score": 0.9999828338623047,
+          "facial_score": 0.7069268822669983,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.19080610573291779,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9999828338623047
+        },
+        {
+          "general_score": 0.9999853372573853,
+          "facial_score": 0.9267017245292664,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.07107309997081757,
+          "timestamp_seconds": 1.625,
+          "score": 0.9999853372573853
+        },
+        {
+          "general_score": 0.99996018409729,
+          "facial_score": 0.8276640176773071,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.2710457742214203,
+          "timestamp_seconds": 2.458333,
+          "score": 0.99996018409729
+        },
+        {
+          "general_score": 0.9999611377716064,
+          "facial_score": 0.6976990699768066,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.01446781400591135,
+          "timestamp_seconds": 3.25,
+          "score": 0.9999611377716064
+        },
+        {
+          "general_score": 0.9999674558639526,
+          "facial_score": 0.744430422782898,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.051727280020713806,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9999674558639526
+        },
+        {
+          "general_score": 0.9999723434448242,
+          "facial_score": 0.8404700756072998,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.1242566630244255,
+          "timestamp_seconds": 4.875,
+          "score": 0.9999723434448242
+        },
+        {
+          "general_score": 0.9999772310256958,
+          "facial_score": 0.39329013228416443,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.0225090179592371,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9999772310256958
+        },
+        {
+          "general_score": 0.9999841451644897,
+          "facial_score": 0.4160894751548767,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.1918201595544815,
+          "timestamp_seconds": 6.5,
+          "score": 0.9999841451644897
+        },
+        {
+          "general_score": 0.9999722242355347,
+          "facial_score": 0.7148863077163696,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.048985328525304794,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9999722242355347
+        }
+      ],
+      "general": 0.9999748229980469,
+      "facial": 0.6759816199541092
+    },
+    {
+      "clip": "08_16__podium_speech_happy__8Q7JCS95.mp4",
+      "label": 1,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.9999867677688599,
+          "facial_score": 0.941069483757019,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.5605279803276062,
+          "timestamp_seconds": 0.0,
+          "score": 0.9999867677688599
+        },
+        {
+          "general_score": 0.9999856948852539,
+          "facial_score": 0.9233110547065735,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.5230152010917664,
+          "timestamp_seconds": 0.833333,
+          "score": 0.9999856948852539
+        },
+        {
+          "general_score": 0.9999881982803345,
+          "facial_score": 0.9871811270713806,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.6048197746276855,
+          "timestamp_seconds": 1.625,
+          "score": 0.9999881982803345
+        },
+        {
+          "general_score": 0.9999525547027588,
+          "facial_score": 0.9350653886795044,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.5976116061210632,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9999525547027588
+        },
+        {
+          "general_score": 0.999969482421875,
+          "facial_score": 0.9799973964691162,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.13507024943828583,
+          "timestamp_seconds": 3.25,
+          "score": 0.999969482421875
+        },
+        {
+          "general_score": 0.9999730587005615,
+          "facial_score": 0.9478951692581177,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.3519463837146759,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9999730587005615
+        },
+        {
+          "general_score": 0.9999781847000122,
+          "facial_score": 0.9237911105155945,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.14172039926052094,
+          "timestamp_seconds": 4.875,
+          "score": 0.9999781847000122
+        },
+        {
+          "general_score": 0.9999815225601196,
+          "facial_score": 0.8968071937561035,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.10198713093996048,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9999815225601196
+        },
+        {
+          "general_score": 0.9999855756759644,
+          "facial_score": 0.85439532995224,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.41628310084342957,
+          "timestamp_seconds": 6.5,
+          "score": 0.9999855756759644
+        },
+        {
+          "general_score": 0.9999810457229614,
+          "facial_score": 0.9486901760101318,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.25573769211769104,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9999810457229614
+        }
+      ],
+      "general": 0.9999782085418701,
+      "facial": 0.9338203430175781
+    },
+    {
+      "clip": "09__outside_talking_pan_laughing.mp4",
+      "label": 0,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.0032124293502420187,
+          "facial_score": 0.9919982552528381,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9763498902320862,
+          "timestamp_seconds": 0.0,
+          "score": 0.0032124293502420187
+        },
+        {
+          "general_score": 0.0034019835293293,
+          "facial_score": 0.9922627210617065,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.5310946106910706,
+          "timestamp_seconds": 0.833333,
+          "score": 0.0034019835293293
+        },
+        {
+          "general_score": 0.9951499104499817,
+          "facial_score": 0.9589696526527405,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.989452600479126,
+          "timestamp_seconds": 1.625,
+          "score": 0.9951499104499817
+        },
+        {
+          "general_score": 0.9976835250854492,
+          "facial_score": 0.9808036684989929,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9597107172012329,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9976835250854492
+        },
+        {
+          "general_score": 0.9978122711181641,
+          "facial_score": 0.9876598715782166,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9729952812194824,
+          "timestamp_seconds": 3.25,
+          "score": 0.9978122711181641
+        },
+        {
+          "general_score": 0.9987712502479553,
+          "facial_score": 0.984183669090271,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9940049052238464,
+          "timestamp_seconds": 4.041667,
+          "score": 0.9987712502479553
+        },
+        {
+          "general_score": 0.9956898093223572,
+          "facial_score": 0.9900416731834412,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9960756897926331,
+          "timestamp_seconds": 4.875,
+          "score": 0.9956898093223572
+        },
+        {
+          "general_score": 0.9981319308280945,
+          "facial_score": 0.8957713842391968,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9563282132148743,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9981319308280945
+        },
+        {
+          "general_score": 0.9988725781440735,
+          "facial_score": 0.9851049780845642,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9679511189460754,
+          "timestamp_seconds": 6.5,
+          "score": 0.9988725781440735
+        },
+        {
+          "general_score": 0.9982494115829468,
+          "facial_score": 0.9906997084617615,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.86943519115448,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9982494115829468
+        }
+      ],
+      "general": 0.7986975099658593,
+      "facial": 0.9757495582103729
+    },
+    {
+      "clip": "09_13__outside_talking_pan_laughing__LPT427RY.mp4",
+      "label": 1,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.0023890838492661715,
+          "facial_score": 0.9911928772926331,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9968916773796082,
+          "timestamp_seconds": 0.0,
+          "score": 0.0023890838492661715
+        },
+        {
+          "general_score": 0.0028792049270123243,
+          "facial_score": 0.9928172826766968,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.990088164806366,
+          "timestamp_seconds": 0.833333,
+          "score": 0.0028792049270123243
+        },
+        {
+          "general_score": 0.9986966252326965,
+          "facial_score": 0.9885016679763794,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.999961256980896,
+          "timestamp_seconds": 1.625,
+          "score": 0.9986966252326965
+        },
+        {
+          "general_score": 0.9986944794654846,
+          "facial_score": 0.9899190664291382,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9998960494995117,
+          "timestamp_seconds": 2.458333,
+          "score": 0.9986944794654846
+        },
+        {
+          "general_score": 0.9986690282821655,
+          "facial_score": 0.9814126491546631,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9998804330825806,
+          "timestamp_seconds": 3.25,
+          "score": 0.9986690282821655
+        },
+        {
+          "general_score": 0.996644914150238,
+          "facial_score": 0.9870898127555847,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9999825954437256,
+          "timestamp_seconds": 4.041667,
+          "score": 0.996644914150238
+        },
+        {
+          "general_score": 0.9987167119979858,
+          "facial_score": 0.9754360914230347,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9998406171798706,
+          "timestamp_seconds": 4.875,
+          "score": 0.9987167119979858
+        },
+        {
+          "general_score": 0.9982231259346008,
+          "facial_score": 0.9896368384361267,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9986411929130554,
+          "timestamp_seconds": 5.666667,
+          "score": 0.9982231259346008
+        },
+        {
+          "general_score": 0.9989032745361328,
+          "facial_score": 0.9644834995269775,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9999452829360962,
+          "timestamp_seconds": 6.5,
+          "score": 0.9989032745361328
+        },
+        {
+          "general_score": 0.9991318583488464,
+          "facial_score": 0.9869747161865234,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.999870777130127,
+          "timestamp_seconds": 7.291667,
+          "score": 0.9991318583488464
+        }
+      ],
+      "general": 0.7992948306724429,
+      "facial": 0.9847464501857758
+    },
+    {
+      "clip": "10__kitchen_still.mp4",
+      "label": 0,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.0022309974301606417,
+          "facial_score": 0.09124814718961716,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.02927025593817234,
+          "timestamp_seconds": 0.0,
+          "score": 0.0022309974301606417
+        },
+        {
+          "general_score": 0.006377312820404768,
+          "facial_score": 0.05106448009610176,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.008454752154648304,
+          "timestamp_seconds": 0.833333,
+          "score": 0.006377312820404768
+        },
+        {
+          "general_score": 0.005151285789906979,
+          "facial_score": 0.090294748544693,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.01820295676589012,
+          "timestamp_seconds": 1.625,
+          "score": 0.005151285789906979
+        },
+        {
+          "general_score": 0.00201336364261806,
+          "facial_score": 0.12198778241872787,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.01977899670600891,
+          "timestamp_seconds": 2.458333,
+          "score": 0.00201336364261806
+        },
+        {
+          "general_score": 0.002163943136110902,
+          "facial_score": 0.08168193697929382,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.010312027297914028,
+          "timestamp_seconds": 3.25,
+          "score": 0.002163943136110902
+        },
+        {
+          "general_score": 0.001513059949502349,
+          "facial_score": 0.05895833671092987,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.0039511374197900295,
+          "timestamp_seconds": 4.041667,
+          "score": 0.001513059949502349
+        },
+        {
+          "general_score": 0.010386970825493336,
+          "facial_score": 0.29987895488739014,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.04223746061325073,
+          "timestamp_seconds": 4.875,
+          "score": 0.010386970825493336
+        },
+        {
+          "general_score": 0.05009287968277931,
+          "facial_score": 0.11490558087825775,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.008246909826993942,
+          "timestamp_seconds": 5.666667,
+          "score": 0.05009287968277931
+        },
+        {
+          "general_score": 0.002172711305320263,
+          "facial_score": 0.22785454988479614,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.022829480469226837,
+          "timestamp_seconds": 6.5,
+          "score": 0.002172711305320263
+        },
+        {
+          "general_score": 0.0018471903167665005,
+          "facial_score": 0.1350652277469635,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.03061322681605816,
+          "timestamp_seconds": 7.291667,
+          "score": 0.0018471903167665005
+        }
+      ],
+      "general": 0.008394971489906311,
+      "facial": 0.1272939745336771
+    },
+    {
+      "clip": "10_19__kitchen_still__IDX76N5R.mp4",
+      "label": 1,
+      "seconds": 8.083333,
+      "frames": [
+        {
+          "general_score": 0.0012921583838760853,
+          "facial_score": 0.7320985794067383,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9142001271247864,
+          "timestamp_seconds": 0.0,
+          "score": 0.0012921583838760853
+        },
+        {
+          "general_score": 0.002104255836457014,
+          "facial_score": 0.12843096256256104,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.1508454531431198,
+          "timestamp_seconds": 0.833333,
+          "score": 0.002104255836457014
+        },
+        {
+          "general_score": 0.001285808626562357,
+          "facial_score": 0.7360476851463318,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.7900617122650146,
+          "timestamp_seconds": 1.625,
+          "score": 0.001285808626562357
+        },
+        {
+          "general_score": 0.0010282701114192605,
+          "facial_score": 0.5044413805007935,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.6469849944114685,
+          "timestamp_seconds": 2.458333,
+          "score": 0.0010282701114192605
+        },
+        {
+          "general_score": 0.001219556201249361,
+          "facial_score": 0.9565970301628113,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.955389142036438,
+          "timestamp_seconds": 3.25,
+          "score": 0.001219556201249361
+        },
+        {
+          "general_score": 0.0008052391931414604,
+          "facial_score": 0.8176773190498352,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.8856302499771118,
+          "timestamp_seconds": 4.041667,
+          "score": 0.0008052391931414604
+        },
+        {
+          "general_score": 0.0032211460638791323,
+          "facial_score": 0.7273913621902466,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9454957842826843,
+          "timestamp_seconds": 4.875,
+          "score": 0.0032211460638791323
+        },
+        {
+          "general_score": 0.001502852886915207,
+          "facial_score": 0.9718296527862549,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9903484582901001,
+          "timestamp_seconds": 5.666667,
+          "score": 0.001502852886915207
+        },
+        {
+          "general_score": 0.0011555188102647662,
+          "facial_score": 0.9693228602409363,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9902451038360596,
+          "timestamp_seconds": 6.5,
+          "score": 0.0011555188102647662
+        },
+        {
+          "general_score": 0.0011843859683722258,
+          "facial_score": 0.9430165886878967,
+          "faces_analyzed": 1,
+          "general_status": "scored",
+          "facial_status": "scored",
+          "swap_score": 0.9904809594154358,
+          "timestamp_seconds": 7.291667,
+          "score": 0.0011843859683722258
+        }
+      ],
+      "general": 0.0014799192082136869,
+      "facial": 0.7486853420734405
+    }
+  ]
+}

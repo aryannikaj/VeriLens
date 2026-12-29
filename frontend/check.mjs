@@ -24,6 +24,16 @@ try {
       await p.goto(home + path);
       return;
     }
+    if (path.startsWith("detect/")) {
+      if (!(await p.locator(".tool-tabs").isVisible())) {
+        if (!(await p.locator("aside").isVisible())) await p.getByLabel("Toggle sidebar").click();
+        await p.getByLabel("New analysis", {exact:true}).click();
+      }
+      await p.locator('.tool-tabs a[href="/' + path + '"]').click();
+      await p.waitForURL(home + path);
+      await p.locator('.tool-tabs a.active[href="/' + path + '"]').waitFor();
+      return;
+    }
     if (!(await p.locator("aside").isVisible()))
       await p.getByLabel("Toggle sidebar").click();
     await p.locator('aside a[href="/' + path + '"]').click();
@@ -35,7 +45,7 @@ try {
   const login = async (i, password, register = false, count = 0) => {
     if (register) {
       await go("");
-      await click("Get Started");
+      await click("Get started");
       await p.locator("#Full-name").fill("Student " + i);
       await p.locator("#Email").fill(run + i + "@example.com");
       await p.locator("#Password").fill(password);
@@ -48,13 +58,25 @@ try {
     await p.locator("form button.primary").click();
     await see("Total scans");
     if (!count) await see("No analyses yet");
-    await see(run + i + "@example.com");
+    const compact = !(await p.locator(".identity").isVisible());
+    if (compact) await p.getByLabel("Account menu").click();
+    await p.locator(compact ? ".profile" : ".identity").getByText(run + i + "@example.com").waitFor();
+    if (compact) await p.getByLabel("Account menu").click();
     assert.equal(
       await p.locator(".workspace h2").first().innerText(),
       String(count),
     );
   };
-  await go("login");
+  await go("");
+  await p.locator(".copy h1").waitFor();
+  await p.evaluate(() => document.fonts.ready);
+  for (const width of [375,768,1440]) {
+    await p.setViewportSize({width,height:900});
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (process.env.UI_PREVIEW) await p.screenshot({path:"../.local/home-"+width+".png"});
+  }
+  await click("Start analysis");
+  await p.waitForURL(home + "login");
   await p.locator("form button.primary").click();
   await see("Enter a valid email");
   await go("register");
@@ -101,11 +123,13 @@ try {
       "history",
       "analytics",
       "settings",
-      ...["image", "video", "audio", "text", "document", "screenshot"].map(
+      ...["image", "video", "text"].map(
         (t) => "detect/" + t,
       ),
     ]) {
       await go(path);
+      if (path === "detect/image" && process.env.UI_PREVIEW)
+        await p.screenshot({path:"../.local/analysis-"+width+".png"});
       if (path === "dashboard") await see("No analyses yet");
       if (path === "analytics") await p.locator("select").selectOption("30");
       if (path === "history") {
@@ -162,16 +186,19 @@ try {
   }
   await p.unroute(endpoint);
   console.log("JWT, JSON, loading, cancellation, network, validation and unavailable model retries passed");
-  const upload = (f) => p.locator("input[type=file]").setInputFiles(f);
+  const upload = async (f) => {
+    await p.locator("input[type=file]").setInputFiles(f);
+    await p.locator(".analysis-form").getByText(/Reading file…/).waitFor({state:"hidden",timeout:15000});
+  };
   await go("detect/image");
   await upload("package.json");
   await see("Unsupported file");
   await upload("src/assets/scan.png");
   await see("Remove");
   await click("Analyze");
-  await p.getByText("Synthetic-class model score").waitFor({ timeout: 120000 });
-  await p.getByRole("heading", {name: /^(Low|Intermediate|High) AI-generation signal$/i}).waitFor();
-  await click("Facial Deepfake Detection");
+  await p.getByLabel("Image analysis report").waitFor({ timeout: 120000 });
+  await p.getByRole("heading", {name: /^(Low|Intermediate|High) AI-generation signal$|^Inconclusive · Signals disagree$/i}).waitFor();
+  await click("Face only");
   await upload("../ml/datasets/image/NHQ202604090002.jpg");
   await see("Remove");
   await click("Analyze");
@@ -220,55 +247,8 @@ try {
   assert.equal(await p.locator("dialog img").count(), 0);
   await click("Close");
   console.log(
-    "Local SigLIP and facial ViT, face overlay, saved report and scan count passed",
+    "Local whole-image and facial classifiers, face overlay, saved report and scan count passed",
   );
-  await go("detect/audio");
-  for (const duration of [31, 1]) {
-    const b = Buffer.alloc(44 + duration * 16000);
-    b.write("RIFF");
-    b.writeUInt32LE(b.length - 8, 4);
-    b.write("WAVEfmt ", 8);
-    b.writeUInt32LE(16, 16);
-    b.writeUInt16LE(1, 20);
-    b.writeUInt16LE(1, 22);
-    b.writeUInt32LE(8000, 24);
-    b.writeUInt32LE(16000, 28);
-    b.writeUInt16LE(2, 32);
-    b.writeUInt16LE(16, 34);
-    b.write("data", 36);
-    b.writeUInt32LE(b.length - 44, 40);
-    await upload({ name: "silence.wav", mimeType: "audio/wav", buffer: b });
-    await see(duration === 31 ? "Maximum duration" : "Choose at least 2.5 seconds");
-  }
-  if (process.env.AUDIO_SMOKE) {
-    await upload(process.env.AUDIO_SMOKE);
-    await see("Remove");
-    await click("Analyze");
-    const result = p.getByLabel("Speech analysis report");
-    await result.waitFor({ timeout: 120000 });
-    const report = await result.innerText();
-    assert.match(report, /Synthetic speech score/);
-    await go("dashboard");
-    await see("Total scans");
-    assert.equal(await p.locator(".workspace h2").first().innerText(), "3");
-    await go("history");
-    await click("Details");
-    await result.waitFor();
-    assert.equal(await result.innerText(), report);
-    assert.equal(await p.locator("dialog audio").count(), 0);
-    await click("Close");
-    console.log("Speech inference, dashboard and historical report passed");
-  }
-  await go("detect/screenshot");
-  await upload("src/assets/scan.png");
-  await see("Remove");
-  await go("detect/document");
-  await upload({
-    name: "example.pdf",
-    mimeType: "application/pdf",
-    buffer: await p.pdf(),
-  });
-  await see("Remove");
   await go("detect/video");
   if (process.env.VIDEO_SMOKE) {
     await upload(process.env.VIDEO_SMOKE);
@@ -277,11 +257,22 @@ try {
     const result = p.getByLabel("Video analysis report");
     await result.waitFor({timeout:120000});
     const report = await result.innerText();
-    assert.match(report, /Mean facial score/);
-    assert.match(report, /Experimental face-swap score · 0?\d\.\d{4}/);
+    assert.match(report, /Median full-frame score/);
+    assert.match(report, /10 frames analyzed · 0 skipped/);
+    assert.match(report, /Facial deepfake detection/);
+    if (process.env.EXPECT_MIXED_VIDEO === "1") {
+      assert.match(report, /Mixed frame scores/);
+      assert.match(report, /8 of 10 scored frames at or below 10%/);
+      assert.match(report, /Limited face coverage/);
+    }
+    if (process.env.EXPECT_LOW_VIDEO === "1") {
+      assert.match(report, /Low AI-generation signal/);
+      assert.match(report, /Insufficient facial evidence/);
+      assert.match(report, /Overall verdict: inconclusive/i);
+    }
     await go("dashboard");
     await see("Total scans");
-    assert.equal(await p.locator(".workspace h2").first().innerText(), process.env.AUDIO_SMOKE ? "4" : "3");
+    assert.equal(await p.locator(".workspace h2").first().innerText(), "3");
     await go("history");
     await click("Details");
     await result.waitFor();
@@ -331,7 +322,7 @@ try {
     assert.equal(await result.count(), 0);
     await go("dashboard");
     await see("Total scans");
-    const count = 3 + Number(Boolean(process.env.AUDIO_SMOKE)) + Number(Boolean(process.env.VIDEO_SMOKE));
+    const count = 3 + Number(Boolean(process.env.VIDEO_SMOKE));
     assert.equal(await p.locator(".workspace h2").first().innerText(), String(count));
     await go("history");
     await click("Details");
@@ -340,62 +331,6 @@ try {
     await click("Close");
     console.log("Text inference, dashboard and historical report passed");
   }
-  if (process.env.DOCUMENT_SMOKE) {
-    await go("detect/document");
-    await upload(process.env.DOCUMENT_SMOKE);
-    await see("Remove");
-    await click("Analyze");
-    const report = p.getByLabel("Document analysis report");
-    await report.waitFor({ timeout: 120000 });
-    const result = await report.innerText();
-    assert.match(result, /Token-weighted score/);
-    assert.match(result, /Synthetic image score/);
-    await go("dashboard");
-    await see("Total scans");
-    const count = 3 + ["AUDIO_SMOKE","VIDEO_SMOKE","TEXT_SMOKE"].filter(k => process.env[k]).length;
-    assert.equal(await p.locator(".workspace h2").first().innerText(), String(count));
-    await go("history");
-    await click("Details");
-    await report.waitFor();
-    assert.equal(await report.innerText(), result);
-    await click("Close");
-    console.log("Document inference, dashboard and historical report passed");
-  }
-  if (process.env.SCREENSHOT_SMOKE) {
-    await go("detect/screenshot");
-    await upload(process.env.SCREENSHOT_SMOKE);
-    await see("Remove");
-    await click("Analyze");
-    const report = p.getByLabel("Screenshot analysis report");
-    await report.waitFor({ timeout: 120000 });
-    const result = await report.innerText();
-    assert.equal(result.match(/Model score/g)?.length, 2);
-    assert.doesNotMatch(result, /gardener|Partial analysis/);
-    await go("dashboard");
-    await see("Total scans");
-    const count = 3 + ["AUDIO_SMOKE","VIDEO_SMOKE","TEXT_SMOKE","DOCUMENT_SMOKE"].filter(k => process.env[k]).length;
-    assert.equal(await p.locator(".workspace h2").first().innerText(), String(count));
-    await go("history");
-    await click("Details");
-    await report.waitFor();
-    assert.equal(await report.innerText(), result);
-    assert.equal(await p.locator("dialog img").count(), 0);
-    await click("Close");
-    console.log("Screenshot analysis, dashboard and history passed");
-  }
-  await go("detect/screenshot");
-  await upload("src/assets/scan.png");
-  await see("Remove");
-  await click("Analyze");
-  await p.getByText("Partial analysis", {exact:true}).waitFor({timeout:120000});
-  await click("Remove");
-  assert.equal(await p.getByLabel("Screenshot analysis report").count(), 0);
-  await go("analytics");
-  await see("completed ·");
-  await go("history");
-  await click("Details");
-  await see("Partial coverage");
-  await click("Close");
   await go("settings");
   await click("Log out");
   await p.waitForURL(home + "login");
@@ -405,7 +340,46 @@ try {
   assert.equal(await p.getByText("Details", {exact:true}).count(), 0);
   await go("analytics");
   await see("0 completed · 0 classified · 0 inconclusive · 0 failed");
-  console.log("Saved partial coverage and post-scan account isolation passed");
+  console.log("Post-scan account isolation passed");
+  if (process.env.SPECTRUM_SMOKE) {
+    await go("detect/image");
+    await click("Advanced options");
+    await p.getByLabel("Always use Portrait256 for a 256 × 256 JPEG face crop").check();
+    await upload("../ml/datasets/Deepfake and real images/Dataset/Test/Real/real_0.jpg");
+    await click("Analyze");
+    await p.getByLabel("Image analysis report").waitFor({ timeout: 30000 });
+    await see("VeriLens/portrait256");
+    console.log("Trained portrait classifier passed");
+  }
+  if (process.env.REVIEW_SMOKE) {
+    await go("detect/image");
+    await click("Entire image");
+    await p.locator("details.crop-settings").evaluate(el => { el.open = true; });
+    await p.getByLabel("Add an experimental second opinion").check();
+    await upload("../ml/datasets/image/NHQ202604070020.jpg");
+    await click("Analyze");
+    await p.getByLabel("Image analysis report").waitFor({ timeout: 120000 });
+    await see("Inconclusive · Signals disagree");
+    await see("VeriLens/OpenFake");
+    await click("Face only");
+    assert.equal(await p.getByText(/VeriLens\/OpenFake/).count(), 0);
+    console.log("Optional review and conflict handling passed");
+  }
+  if (process.env.HII_SMOKE) {
+    await go("detect/image");
+    await click("Entire image");
+    await upload(process.env.HII_SMOKE);
+    await see("1728 × 2048");
+    await click("Analyze");
+    await see("Inconclusive · Signals disagree");
+    await see("SigLIP ·");
+    await see("Organika/sdxl-detector");
+    await click("Face only");
+    await click("Analyze");
+    await see("Inconclusive · Signals disagree");
+    await see("Whole image · High AI-generation signal");
+    console.log("Generated PNG and conflicting facial signals passed");
+  }
   await go("detect/text");
   await p.locator("textarea").fill(draft);
   // Isolated client session-expiry test with a transport double.
@@ -415,7 +389,7 @@ try {
   await click("Analyze");
   await p.waitForURL(home + "login");
   await see("Your session expired");
-  console.log("Partial analysis, stale report removal, analytics and auth expiry passed");
+  console.log("Analytics and auth expiry passed");
   console.log("interactions OK");
 } finally {
   await browser.close();

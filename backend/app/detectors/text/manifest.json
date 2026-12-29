@@ -1,14 +1,14 @@
 {
-  "id": "openai-community/roberta-base-openai-detector",
-  "revision": "6cba99c003b711c7fe94f8a3aa2be35a792cb6fa",
-  "size": 500975390,
+  "id": "rasbt/ai-text-detector-modernbert",
+  "revision": "a6efd4bf6ecd852f332b2569ae0f98cae13b7985",
+  "size": 299227092,
   "sha256": {
-    "README.md": "4134857b7cb949c670781aa1382e2a5938e5b5ff0b9e2259ac33167cef4d9bf2",
-    "config.json": "bd2b40605e167659786107548562d94a87a3cb50c084ccc386d7177ccfb1d268",
-    "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
-    "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
-    "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
-    "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
-    "model.safetensors": "3abd6d2b005f5876b945cb5b68ddde04f6e28fbd9c5d6dc5adfb06ba647e0546"
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "24f1a27fb9b2a4b97090bebeda4d217de627ad96a53ecee52bcc791897de7c58",
+    "config.json": "dc4511bb21dfa4991688aba8548086c8fa6947d94018ac1a8d09ae9843749703",
+    "detector-config.json": "e72a616a5cbb0bbbe7b75d3d5e40af3c5cafdb0f0a8299ce04c5921e046619c7",
+    "model.safetensors": "e7f7a617ad4af3abd8bcb939d564d2a2ea36fdb24b893177ae10c12ebe869361",
+    "tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+    "tokenizer_config.json": "fb54f027372062b2ca52282efb04d178a8b57167a00cd8f4e816515823a2c016"
   }
 }

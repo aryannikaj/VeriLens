@@ -10,7 +10,7 @@ class AnalysisRecord(Base):
     __table_args__ = (
         CheckConstraint("modality IN ('image','video','text','audio','screenshot','document')", name="valid_modality"),
         CheckConstraint("status IN ('pending','processing','completed','failed')", name="valid_status"),
-        CheckConstraint("classification IN ('likely_authentic','likely_ai_generated','potentially_manipulated','inconclusive','analysis_failed')", name="valid_classification"),
+        CheckConstraint("classification IN ('likely_authentic','likely_ai_generated','potentially_manipulated','inconclusive','analysis_failed') OR (modality = 'text' AND classification IN ('ai_generated','human_written')) OR (modality = 'image' AND classification IN ('synthetic','authentic'))", name="valid_classification"),
         CheckConstraint("file_size_bytes >= 0 AND processing_time_ms >= 0", name="nonnegative_metrics"),
         CheckConstraint("model_score IS NULL OR score_type IS NOT NULL", name="score_semantics"),
         Index("ix_owner_date", "user_id", "created_at", "id"),

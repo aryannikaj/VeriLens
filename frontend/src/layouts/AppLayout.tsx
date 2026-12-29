@@ -138,12 +138,12 @@ export function Settings() {
       </label>
       <h3>Upload privacy</h3>
       <p>
-        Image analysis sends the selected image to your local API. Only the
-        report, filename and technical details are retained. Other previews stay
-        in this tab.
+        Analysis runs locally. Reports and uploaded filenames are saved in your
+        history. Uploaded files and submitted text are discarded after
+        processing.
       </p>
       <h3>Application</h3>
-      <p>VeriLens AI · Phase 4. General and facial image detection.</p>
+      <p>VeriLens AI · Local content analysis</p>
       <p role="status">{connection}</p>
       <button className="btn" onClick={logout}>
         Log out
@@ -185,7 +185,10 @@ export default function AppLayout() {
   const [collapsed, collapse] = useState(false),
     [open, menu] = useState(false),
     [profile, toggle] = useState(false);
-  const title = navigation.find((n) => n.path === pathname)?.title;
+  const detecting = pathname.startsWith("/detect/");
+  const title = detecting
+    ? "New analysis"
+    : navigation.find((n) => n.path === pathname)?.title;
   function switchTheme() {
     save(light ? "dark" : "light");
   }
@@ -222,6 +225,9 @@ export default function AppLayout() {
         {navigation.map(({ path, title, icon: Icon }) => (
           <NavLink
             key={path}
+            className={
+              detecting && path.startsWith("/detect/") ? "active" : undefined
+            }
             title={title}
             aria-label={title}
             to={path}
@@ -244,12 +250,16 @@ export default function AppLayout() {
           >
             <PanelLeft />
           </button>
-          <div className="grow">
+          <div className="grow min-w-0">
             <small>
               <Link to="/">Home</Link> /{" "}
               <Link to={paths.dashboard}>Workspace</Link>
             </small>
-            <h3>{title}</h3>
+            <h1>{title}</h1>
+          </div>
+          <div className="identity">
+            <strong>{user?.full_name}</strong>
+            <small>{user?.email}</small>
           </div>
           <button
             disabled={saving}
@@ -275,9 +285,6 @@ export default function AppLayout() {
           )}
         </header>
         <main className="workspace">
-          <div className="badge mb-6">
-            {user?.full_name} · {user?.email}
-          </div>
           <div role="status">{notice}</div>
           <Outlet context={{ light, switchTheme, theme, save, saving }} />
         </main>

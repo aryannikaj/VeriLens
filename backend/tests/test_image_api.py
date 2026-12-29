@@ -11,6 +11,49 @@ from app.services import image_detection_service as svc
 URL = "/api/v1/detect/image"
 
 
+@pytest.mark.skipif(not os.getenv("IMAGE_PHONE_JPEG"), reason="Optional known phone photo")
+def test_phone_disagreement(client, account):
+    _, headers, _ = account()
+    response = client.post(URL, headers=headers, data={"mode":"general"},
+        files={"file":("phone.jpeg", Path(os.environ["IMAGE_PHONE_JPEG"]).read_bytes(), "image/jpeg")})
+    assert response.status_code == 200
+    report = response.json()["data"]
+    saved = client.get("/api/v1/history/"+report["analysis_id"], headers=headers).json()["data"]
+    assert saved["classification"] == report["classification"] == "inconclusive"
+    assert any(f["finding_type"] == "conflict" for f in saved["findings"])
+    print(report["synthetic_score"], next(f["description"] for f in saved["findings"] if f["finding_type"] == "comparison"))
+
+
+@pytest.mark.skipif(not os.getenv("IMAGE_PAIR_PNG"), reason="Optional local generated PNG comparison")
+def test_real_image_pair(client, account):
+    _, headers, _ = account()
+    photo = Path(__file__).resolve().parents[2] / "ml/datasets/image/NHQ202604090002.jpg"
+    for mode in ("general", "facial"):
+        low, high = settings.thresholds(mode)
+        for path, mime in [(photo, "image/jpeg"), (Path(os.environ["IMAGE_PAIR_PNG"]), "image/png")]:
+            response = client.post(URL, headers=headers, data={"mode":mode},
+                                   files={"file":("sample"+path.suffix, path.read_bytes(), mime)})
+            assert response.status_code == 200
+            report = response.json()["data"]
+            score = report["synthetic_score"]
+            assert report["thresholds"]["low"] == low and report["thresholds"]["high"] == high
+            assert score == report["model_score"] and report["raw_model_label"]
+            expected = "synthetic" if score >= high else "authentic" if score <= low else "inconclusive"
+            conflict = any(f["finding_type"] == "conflict" for f in report["findings"])
+            assert report["classification"] == ("inconclusive" if conflict else expected)
+            if mode == "general":
+                assert report["model_name"] == "Organika/sdxl-detector"
+                assert report["model"]["architecture"] == "Swin Transformer"
+                if path == photo:
+                    assert score == pytest.approx(.07808719, abs=1e-4)
+            if conflict:
+                kind = "whole_image" if mode == "facial" else "comparison"
+                saved = client.get("/api/v1/history/"+report["analysis_id"],headers=headers).json()["data"]
+                assert saved["classification"] == "inconclusive"
+                print("CONFLICT", next(f["description"] for f in saved["findings"] if f["finding_type"] == kind))
+            print("IMAGE_PAIR", mode, mime, response.status_code, report["classification"], score, report["raw_model_label"])
+
+
 @pytest.mark.skipif(not os.getenv("CROP_SMOKE"), reason="Requires supplied image archive and local audit")
 def test_real_crop(client, account):
     import csv, zipfile
@@ -22,10 +65,13 @@ def test_real_crop(client, account):
         cases = list(csv.DictReader(f))
     with (root/".local/unique_images.csv").open() as f:
         paths = {r[0]:r[3] for r in csv.reader(f) if r[1]=="Test"}
-    with zipfile.ZipFile(root/"ml/datasets/Deepfake and real images.zip") as z:
+    from contextlib import nullcontext
+    source = root/"ml/datasets/Deepfake and real images"
+    with (nullcontext() if source.is_dir() else zipfile.ZipFile(source.with_suffix(".zip"))) as z:
         for usable in ("True","False"):
             row = next(r for r in cases if r["usable"]==usable)
-            raw = z.read(paths[row["sha256"]])
+            path = paths[row["sha256"]]
+            raw = z.read(path) if z else (source/path).read_bytes()
             res = client.post(URL, files={"file":("crop.jpg",raw,"image/jpeg")}, headers=h, data=mode)
             assert res.status_code==200
             report=res.json()["data"]
@@ -81,7 +127,9 @@ def test_real_image(client, account):
         assert saved["model_score"] == report["model_score"]
         assert saved["model_version"] == report["model"]["revision"]
         if mode == "facial" and report["selected_face_bounding_box"]:
-            assert report["classification"] == "inconclusive"
+            low, high = settings.thresholds(mode)
+            expected = "synthetic" if report["model_score"] >= high else "authentic" if report["model_score"] <= low else "inconclusive"
+            assert report["classification"] == saved["classification"] == expected
             assert any(f["finding_type"] == "whole_image" and "uncalibrated" in f["description"]
                        for f in saved["findings"])
         if files["file"][0] == "photo.png":
@@ -97,6 +145,44 @@ def upload():
     out=BytesIO()
     Image.new("RGB",(120,120),"blue").save(out,"PNG")
     return {"file":("photo.png",out.getvalue(),"image/png")}
+
+
+def test_conflicting_signals_are_saved_as_inconclusive(client, account, monkeypatch):
+    """Unit doubles for opposing detector scores and a fixed face box."""
+    import torch
+    _, headers, _ = account()
+    bundle = SimpleNamespace(device="cpu", positive=0, labels={0:"fake",1:"real"},
+                             model=lambda **kw: SimpleNamespace(logits=torch.tensor([[-4., 4.]])))
+    monkeypatch.setattr(svc.model_loader, "load", lambda mode: bundle)
+    monkeypatch.setattr(svc.detector, "locate", lambda _: (1, (10,10,70,70)))
+    monkeypatch.setattr(svc.detector, "preprocess", lambda *args: None)
+    monkeypatch.setattr(svc.whole_image, "predict", lambda *args: {"synthetic_score":.98})
+    report = client.post(URL, headers=headers, files=upload(), data={"mode":"facial"}).json()["data"]
+    assert report["classification"] == "inconclusive" and report["synthetic_score"] < .01
+    saved = client.get("/api/v1/history/"+report["analysis_id"], headers=headers).json()["data"]
+    assert saved["classification"] == "inconclusive"
+    assert any(f["finding_type"] == "conflict" for f in saved["findings"])
+
+
+@pytest.mark.parametrize("mode", ["general", "facial"])
+def test_service_ignores_incompatible_flags(client, account, monkeypatch, mode):
+    """Inject an invalid internal flag with a model double, bypassing router safeguards."""
+    import torch
+    from app.api.v1 import image_detection as route
+    _, headers, _ = account()
+    bundle = SimpleNamespace(device="cuda", positive=0, labels={0:"fake",1:"real"},
+                             model=lambda **kw: SimpleNamespace(logits=torch.tensor([[0., 0.]])))
+    monkeypatch.setattr(svc.model_loader, "load", lambda key: bundle)
+    monkeypatch.setattr(svc.detector, "locate", lambda _: (0, None))
+    monkeypatch.setattr(svc.detector, "preprocess", lambda *args: None)
+    monkeypatch.setattr(route, "analyze", lambda *args, **kwargs: svc.analyze(
+        *args, cropped=mode == "general", spectrum=mode == "facial"))
+    response = client.post(URL, headers=headers, files=upload(), data={"mode":mode})
+    assert response.status_code == 200
+    report = response.json()["data"]
+    assert report["model"]["device"] == "cuda"
+    assert report["model"]["architecture"] == ("SigLIP" if mode == "general" else "Vision Transformer (ViT-B/16)")
+    assert "256" not in report["limitations"][0]
 
 
 def test_protection(client, account):
@@ -152,3 +238,82 @@ def test_inconclusive_and_failure(client,account,monkeypatch):
     summary=client.get("/api/v1/analytics/summary",headers=h).json()["data"]
     assert summary["total_scans"]==1 and summary["failed"]==1
     assert not list(settings.upload_directory.iterdir())
+
+
+@pytest.mark.skipif(not os.getenv("SPECTRUM_SMOKE"), reason="Requires extracted portrait photos")
+def test_real_spectrum(client, account):
+    import csv
+    import hashlib
+    root = Path(__file__).resolve().parents[2]
+    _, headers, _ = account()
+    mode = {"mode":"portrait_256"}
+    assert client.post(URL, headers=headers, data=mode, files=upload()).status_code == 422
+    with (root/"ml/evaluation/spectrum/predictions.csv").open() as f:
+        scores = {r["sha256"]:float(r["score"]) for r in csv.DictReader(f)}
+    for label in ("Fake","Real"):
+        folder = root/"ml/datasets/Deepfake and real images/Dataset/Test"/label
+        for path in sorted(folder.glob("*.jpg")):
+            raw = path.read_bytes()
+            key = hashlib.sha256(raw).hexdigest()
+            if key in scores:
+                break
+        else:
+            pytest.fail("Missing held-out portrait")
+        response = client.post(URL, headers=headers, data=mode, files={"file":("face.jpg",raw,"image/jpeg")})
+        assert response.status_code == 200, response.text
+        report = response.json()["data"]
+        assert report["model_name"] == "VeriLens/portrait256"
+        assert report["synthetic_score"] == pytest.approx(scores[key],abs=1e-5)
+        saved = client.get("/api/v1/history/"+report["analysis_id"],headers=headers).json()["data"]
+        assert saved["model_score"] == report["synthetic_score"]
+
+
+@pytest.mark.skipif(not os.getenv("SPECTRUM_SMOKE"), reason="Requires extracted portrait photos")
+def test_auto_portrait(client, account):
+    from app.detectors.image.whole_image import has_portrait
+    root = Path(__file__).resolve().parents[2]
+    _, headers, _ = account()
+    for label in ("Real", "Fake"):
+        folder = root / "ml/datasets/Deepfake and real images/Dataset/Test" / label
+        for path in sorted(folder.glob("*.jpg"))[:20]:
+            with Image.open(path) as image:
+                if has_portrait(image):
+                    break
+        else:
+            pytest.fail("No detected portrait")
+        files = {"file": ("sample.jpg", path.read_bytes(), "image/jpeg")}
+        auto = client.post(URL, headers=headers, files=files).json()["data"]
+        forced = client.post(URL, headers=headers, files=files, data={"mode":"portrait_256"}).json()["data"]
+        assert auto["model_name"] == "VeriLens/portrait256"
+        assert auto["synthetic_score"] == pytest.approx(forced["synthetic_score"])
+        assert auto["classification"] == forced["classification"]
+
+
+def test_review_size(client, account):
+    _, headers, _ = account()
+    response = client.post(URL, headers=headers, data={"mode":"general_review"}, files=upload())
+    assert response.status_code == 422
+    assert response.json()["error_code"] == "REVIEW_SIZE"
+
+
+@pytest.mark.skipif(not os.getenv("REVIEW_SMOKE"), reason="Requires optional review weights and public pilot images")
+def test_review_saved(client, account):
+    import json
+    root = Path(__file__).resolve().parents[2]
+    _, headers, _ = account()
+    for sample in json.loads((root/"ml/evaluation/openfake/legacy.json").read_text())[:2]:
+        photo = root/"ml/datasets/image"/(sample["id"]+".jpg")
+        response = client.post(URL, headers=headers, data={"mode":"general_review"},
+            files={"file":("photo.jpeg", photo.read_bytes(), "image/jpeg")})
+        assert response.status_code == 200, response.text
+        report = response.json()["data"]
+        saved = client.get("/api/v1/history/"+report["analysis_id"], headers=headers).json()["data"]
+        assert saved["classification"] == report["classification"]
+        assert report["model_score"] == pytest.approx(sample["scores"]["sdxl"]["score"],abs=.0001)
+        finding = next(f for f in saved["findings"] if f["finding_type"]=="ensemble")
+        assert saved["metadata"]["review_score"] == report["review_score"]
+        assert report["review_score"] == pytest.approx(sample["scores"]["ensemble"]["score"],abs=1e-5)
+        assert f'{report["review_score"]:.4%}' in finding["description"]
+        primary, extra = [sample["scores"][name]["decision"] for name in ("sdxl","ensemble")]
+        expected = -1 if {primary,extra}=={0,1} else primary
+        assert report["classification"] == {-1:"inconclusive",0:"authentic",1:"synthetic"}[expected]

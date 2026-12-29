@@ -15,6 +15,7 @@ import { Settings } from "./layouts/AppLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import "@fontsource-variable/inter/index.css";
+import "@fontsource/anton/latin-400.css";
 import "./style.css";
 const Data = lazy(() => import("./pages/Data"));
 const History = lazy(() =>

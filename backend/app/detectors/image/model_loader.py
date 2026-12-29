@@ -56,6 +56,8 @@ def _load(mode):
     import torch
     if mode == "general":
         from transformers import SiglipForImageClassification as Classifier, SiglipImageProcessor as Processor
+    elif mode == "sdxl":
+        from transformers import SwinForImageClassification as Classifier, ViTImageProcessor as Processor
     else:
         from transformers import ViTForImageClassification as Classifier, ViTImageProcessor as Processor
     device = settings.model_device
@@ -75,7 +77,8 @@ def _load(mode):
     labels = config.id2label
     positive = mapping(mode, labels)
     size = getattr(config, "vision_config", config).image_size
-    if (config.model_type != ("siglip" if mode == "general" else "vit") or config.num_labels != 2
+    expected_type = {"general": "siglip", "sdxl": "swin", "facial": "vit"}[mode]
+    if (config.model_type != expected_type or config.num_labels != 2
             or config.problem_type != "single_label_classification"
             or processor.size != {"height": size, "width": size}
             or any(config.label2id[label] != i for i, label in labels.items())):

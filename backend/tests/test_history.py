@@ -15,7 +15,7 @@ def test_records(account,client,db):
     service.update_analysis_status(db,owner,record.id,"processing")
     service.save_detection_findings(db,owner,record.id,[Finding(finding_type="test",description="Fixture",severity="info")])
     service.mark_analysis_failed(db,owner,record.id)
-    service.create_analysis_record(db,owner,"audio")
+    service.create_analysis_record(db,owner,"text")
     db.commit()
     db.expunge_all()
     assert client.get(url+"?page_size=1&page=2",headers=a).json()["data"]["total_pages"] == 2

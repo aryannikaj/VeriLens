@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Request
 from app.api.dependencies import DB
 from app.database.health import ready
-from app.detectors.registry import screenshot_module, document_module, text_module, audio_module, image_module, video_module
+from app.detectors.registry import text_module, image_module, video_module
 from app.core.exceptions import Problem
 from app.schemas.error import Error
 
@@ -18,9 +18,7 @@ def readiness(request: Request, db: DB) -> Response[dict]:
         raise Problem(503, "DATABASE_UNAVAILABLE", "Database unavailable.")
     return success(request, "Database connected", {
         "database_status": "connected", "image_models": image_module().modes, "video_components": video_module().modes,
-        "audio_components": audio_module().modes, "text_components": text_module().modes,
-        "document_components": document_module().modes,
-        "screenshot_components": screenshot_module().modes})
+        "text_components": text_module().modes})
 
 
 def root(request: Request) -> Response[Info]:

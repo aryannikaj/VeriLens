@@ -1,7 +1,35 @@
 from threading import local
+from pathlib import Path
+from hashlib import sha256
 from app.core.config import settings
 
 _state = local()
+
+
+def video_locator():
+    """Keep YuNet's mutable input size local to each worker."""
+    import cv2
+    if not hasattr(_state, "yunet"):
+        path = Path(__file__).with_name("yunet.onnx")
+        if sha256(path.read_bytes()).hexdigest() != "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4":
+            raise RuntimeError("Unexpected YuNet weights")
+        _state.yunet = cv2.FaceDetectorYN.create(str(path), "", (320, 320), 0.75)
+    return _state.yunet
+
+
+def locate_video(image):
+    import cv2
+    import numpy as np
+    try:
+        net = video_locator()
+        net.setInputSize(image.size)
+        _, faces = net.detect(cv2.cvtColor(np.asarray(image.convert("RGB")), cv2.COLOR_RGB2BGR))
+    except cv2.error as exc:
+        raise RuntimeError("Video face detection failed") from exc
+    if faces is None:
+        return 0, None
+    boxes = [row[:4] for row in faces if min(row[2:4]) >= settings.image_min_face_pixels]
+    return len(faces), select(boxes, *image.size)
 
 
 def cascade():

@@ -35,6 +35,7 @@ class ImageReport(DetectionResult):
     image_info: ImageInfo
     thresholds: Thresholds
     synthetic_score: float | None = Field(ge=0, le=1)
+    review_score: float | None = Field(default=None, ge=0, le=1)
     other_class_score: float | None = Field(ge=0, le=1)
     raw_model_label: str | None
     region: Literal["full_image","largest_face","none"]

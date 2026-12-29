@@ -20,11 +20,11 @@ def test_docs(client):
     assert client.get("/docs").status_code == client.get("/redoc").status_code == 200
     schema = client.get("/openapi.json").json()
     assert schema["openapi"].startswith("3.")
-    assert len(schema["paths"]) == 28
-    assert schema["paths"]["/api/v1/detect/screenshot"]["post"]["security"]
-    assert schema["paths"]["/api/v1/detect/document"]["post"]["security"]
+    assert len(schema["paths"]) == 22
     assert schema["paths"]["/api/v1/detect/text"]["post"]["security"]
-    assert schema["paths"]["/api/v1/detect/audio"]["post"]["security"]
+    for retired in ("audio", "document", "screenshot"):
+        for group in ("detect", "validate"):
+            assert f"/api/v1/{group}/{retired}" not in schema["paths"]
     video = schema["paths"]["/api/v1/detect/video"]["post"]
     assert video["security"] and "multipart/form-data" in video["requestBody"]["content"]
     assert "multipart/form-data" in schema["paths"]["/api/v1/validate/image"]["post"]["requestBody"]["content"]

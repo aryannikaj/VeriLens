@@ -1,11 +1,5 @@
-import { ScreenshotResult } from "../components/ScreenshotResult";
-import type { ScreenshotReport } from "../services/screenshotDetectionService";
-import { DocumentResult } from "../components/DocumentResult";
-import type { DocumentReport } from "../services/documentDetectionService";
 import { TextResult } from "../components/TextResult";
 import type { TextReport } from "../services/textDetectionService";
-import { AudioResult } from "../components/AudioResult";
-import type { AudioReport } from "../services/audioDetectionService";
 import { VideoResult } from "../components/VideoResult";
 import type { VideoReport } from "../services/videoDetectionService";
 import { ImageResult } from "../components/ImageResult";
@@ -26,10 +20,7 @@ export interface Detail extends Item {
   score_type: string | null;
   processing_time_ms: number | null;
   metadata:
-    | ScreenshotReport
-    | Omit<DocumentReport, "findings">
     | TextReport
-    | AudioReport
     | VideoReport
     | Omit<ImageReport, "findings">
     | { mode?: string; reason?: string }
@@ -49,24 +40,10 @@ export interface Detail extends Item {
 function Evidence({ detail }: { detail: Detail }) {
   return (
     <>
-      {detail.modality === "screenshot" &&
-      detail.metadata &&
-      "ocr_status" in detail.metadata ? (
-        <ScreenshotResult report={detail.metadata} />
-      ) : detail.modality === "document" &&
-        detail.metadata &&
-        "document_type" in detail.metadata ? (
-        <DocumentResult
-          report={{ ...detail.metadata, findings: detail.findings }}
-        />
-      ) : detail.modality === "text" &&
+      {detail.modality === "text" &&
         detail.metadata &&
         "chunk_count" in detail.metadata ? (
         <TextResult report={detail.metadata} />
-      ) : detail.modality === "audio" &&
-        detail.metadata &&
-        "segments_analyzed" in detail.metadata ? (
-        <AudioResult report={detail.metadata} />
       ) : detail.modality === "video" &&
         detail.metadata &&
         "frames" in detail.metadata ? (
@@ -116,7 +93,6 @@ export function SavedReport({ detail }: { detail: Detail }) {
   const d = detail;
   const completed = d.status === "completed";
   const partial = d.metadata && "partial" in d.metadata && d.metadata.partial;
-  const separate = d.modality === "document" || d.modality === "screenshot";
   return (
     <article
       ref={article}
@@ -164,9 +140,7 @@ export function SavedReport({ detail }: { detail: Detail }) {
           <dd>
             {completed && d.model_score !== null
               ? d.model_score.toFixed(4)
-              : completed && separate
-                ? "See individual checks"
-                : "Unavailable"}
+              : "Unavailable"}
           </dd>
         </div>
       </dl>
@@ -175,7 +149,7 @@ export function SavedReport({ detail }: { detail: Detail }) {
       )}
       {d.model_name && (
         <small className="break-all">
-          {separate ? "Pipeline" : "Configured model"} · {d.model_name}
+          Configured model · {d.model_name}
           {d.model_version && " · Revision " + d.model_version}
         </small>
       )}
@@ -195,7 +169,7 @@ export function SavedReport({ detail }: { detail: Detail }) {
         const described =
           completed &&
           d.metadata &&
-          ("image_info" in d.metadata || "document_type" in d.metadata);
+          "image_info" in d.metadata;
         if (
           described &&
           e?.timestamp == null &&

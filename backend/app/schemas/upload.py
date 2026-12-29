@@ -20,5 +20,3 @@ class FileReport(BaseModel):
     configured_max_duration_seconds: int | None = None
     actual_duration_seconds: None = None
     duration_validation: Literal["pending"] | None = None
-    configured_max_pages: int | None = None
-    page_note: str | None = None

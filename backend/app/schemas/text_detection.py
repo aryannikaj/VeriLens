@@ -17,7 +17,7 @@ class ChunkScore(BaseModel):
 class TextDetectionReport(DetectionResult):
     modality: Literal["text"] = "text"
     status: Literal["completed"] = "completed"
-    classification: Literal["inconclusive"] = "inconclusive"
+    classification: Literal["ai_generated", "human_written", "inconclusive"] = "inconclusive"
     word_count: int
     character_count: int
     chunk_count: int

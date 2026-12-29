@@ -50,6 +50,7 @@ class Settings(BaseSettings):
     upload_directory: Path = Path("temp_uploads")
     max_image_size_mb: PositiveInt = 10
     image_model_general_path: Path = Path("model_weights/image/general")
+    image_model_sdxl_path: Path = Path("model_weights/image/sdxl")
     image_model_facial_path: Path = Path("model_weights/image/facial")
     model_device: Literal["cpu", "auto", "cuda"] = "cpu"
     model_offline_mode: bool = True
@@ -57,8 +58,8 @@ class Settings(BaseSettings):
     image_max_concurrent_inferences: PositiveInt = 1
     image_face_padding: float = Field(.2, ge=0, le=1)
     image_min_face_pixels: PositiveInt = 48
-    image_score_low_threshold: float = .20
-    image_score_high_threshold: float = .80
+    image_score_low_threshold: float = .25
+    image_score_high_threshold: float = .90
     facial_score_low_threshold: float = .20
     facial_score_high_threshold: float = .80
 
@@ -79,17 +80,13 @@ class Settings(BaseSettings):
         return self
 
     ffmpeg_dir: Path | None = None
+    video_max_concurrent_inferences: PositiveInt = 1
     video_max_frames: PositiveInt = Field(10, le=10)
+    # Informational only until separate video decision rules have been validated.
     video_score_low_threshold: float | None = None
     video_score_high_threshold: float | None = None
     max_video_size_mb: PositiveInt = Field(50, le=50)
-    max_audio_size_mb: PositiveInt = Field(10, le=10)
-    tesseract_cmd: str | None = None
-    max_document_size_mb: PositiveInt = Field(20, le=20)
-    max_screenshot_size_mb: PositiveInt = Field(10, le=10)
     max_video_duration_seconds: PositiveInt = Field(20, le=20)
-    max_audio_duration_seconds: PositiveInt = Field(30, le=30)
-    max_document_pages: PositiveInt = Field(10, le=10)
     max_text_words: PositiveInt = Field(5000, le=5000)
     max_text_characters: PositiveInt = Field(50000, le=50000)
     log_level: Literal["DEBUG","INFO","WARNING","ERROR"] = "INFO"
@@ -105,7 +102,7 @@ class Settings(BaseSettings):
                 raise ValueError("Expected explicit HTTP origins")
         return values
 
-    @field_validator("upload_directory", "image_model_general_path", "image_model_facial_path")
+    @field_validator("upload_directory", "image_model_general_path", "image_model_facial_path", "image_model_sdxl_path")
     @classmethod
     def directory(cls, path: Path) -> Path:
         return (ROOT / path).resolve()

@@ -22,6 +22,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     settings.upload_directory.mkdir(parents=True, exist_ok=True)
     with TemporaryFile(dir=settings.upload_directory) as probe:
         probe.write(b"ok")
+    from app.detectors.text import model as text_model
+    text_model.preload()
     logger.info("Starting %s %s", settings.app_name, settings.app_version)
     try:
         yield
@@ -30,7 +32,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title=settings.app_name, version=settings.app_version, lifespan=lifespan,
-              description="Authenticated local image, video, speech, text, document and screenshot analysis and public preliminary input validation.")
+              description="Authenticated local image, video and text analysis and public preliminary input validation.")
 app.add_api_route("/", root, methods=["GET"], tags=["System"])
 app.include_router(router, prefix=settings.api_prefix)
 for exception in (Problem, RequestValidationError, HTTPException, SQLAlchemyError, Exception):

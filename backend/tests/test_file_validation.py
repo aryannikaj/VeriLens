@@ -1,6 +1,4 @@
 import hashlib
-from io import BytesIO
-from zipfile import ZipFile
 
 import pytest
 from app.detectors.registry import MODULES
@@ -12,13 +10,9 @@ PNG = b"\x89PNG\r\n\x1a\n"
 @pytest.mark.parametrize("key,name,body,mime", [
     ("image","test.PNG",PNG,"image/png"),
     ("image","photo.jpeg",b"\xff\xd8\xff\xe0","image/jpeg"),
-    ("screenshot","screen.webp",b"RIFF0000WEBP","application/octet-stream"),
-    ("audio","sample.wav",b"RIFF0000WAVE","audio/x-wav"),
-    ("audio","sample.flac",b"fLaC","audio/flac"),
-    ("audio","sample.mp3",b"ID3\x04","audio/mpeg"),
+    ("image","screen.webp",b"RIFF0000WEBP","application/octet-stream"),
     ("video","clip.mp4",b"\0\0\0\x18ftypisom","video/mp4"),
     ("video","clip.webm",b"\x1aE\xdf\xa3\x84webm","video/webm"),
-    ("document","memo.pdf",b"%PDF-1.7","application/pdf"),
 ])
 def test_signatures(client,key,name,body,mime):
     response = client.post(BASE + key, files={"file":(name,body,mime)})
@@ -28,8 +22,8 @@ def test_signatures(client,key,name,body,mime):
     assert report["size_bytes"] == len(body)
     assert not report["stored_permanently"]
     assert report["validation_status"] == "partial"
-    if key in ("video","audio"):
-        assert report["configured_max_duration_seconds"] == (20 if key == "video" else 30)
+    if key == "video":
+        assert report["configured_max_duration_seconds"] == 20
         assert report["actual_duration_seconds"] is None
         assert report["duration_validation"] == "pending"
 
@@ -43,16 +37,6 @@ def test_reject(client,name,data,mime,status):
     assert response.status_code == status
     assert response.json()["request_id"] == response.headers["x-request-id"]
     assert response.json()["error_code"]
-
-
-@pytest.mark.parametrize("part,status", [("word/document.xml",200),("unrelated.xml",415),("../word/document.xml",415)])
-def test_docx(client,part,status):
-    buf = BytesIO()
-    with ZipFile(buf,"w") as archive:
-        archive.writestr("[Content_Types].xml","<Types/>")
-        archive.writestr(part,"<doc/>")
-    response = client.post(BASE+"document",files={"file":("notes.docx",buf.getvalue(),"application/zip")})
-    assert response.status_code == status
 
 
 def test_limits(client,monkeypatch):

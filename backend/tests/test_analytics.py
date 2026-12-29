@@ -41,7 +41,7 @@ def test_daily_report_counts(client, account, db):
                           headers=auth).json()["data"]
 
     assert read("analytics/summary") == dict(total_scans=2, failed=1, inconclusive=1,
-        likely_ai_generated=1, likely_authentic=0, potentially_manipulated=0)
+        synthetic=0, authentic=0, ai_generated=0, human_written=0, likely_ai_generated=1, likely_authentic=0, potentially_manipulated=0)
     assert read("analytics/activity") == [{"date": "2026-01-01", "count": 2}]
     assert read("analytics/distribution") == {"modality": {"image": 2},
         "classification": {"inconclusive": 1, "likely_ai_generated": 1}}

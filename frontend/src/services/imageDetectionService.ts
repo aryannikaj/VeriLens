@@ -6,11 +6,14 @@ export interface ImageReport {
   mode: ImageMode;
   status: "completed";
   classification:
+    | "authentic"
+    | "synthetic"
     | "likely_authentic"
     | "potentially_manipulated"
     | "likely_ai_generated"
     | "inconclusive";
   model_score: number | null;
+  review_score?: number | null;
   score_type: string | null;
   raw_model_label: string | null;
   model: {
@@ -38,7 +41,7 @@ export interface ImageReport {
   inference_time_ms: number | null;
   created_at: string;
 }
-export function detectImage(file: File, mode: ImageMode | "facial_crop", signal: AbortSignal) {
+export function detectImage(file: File, mode: ImageMode | "facial_crop" | "portrait_256" | "general_review", signal: AbortSignal) {
   const body = new FormData();
   body.append("file", file);
   body.append("mode", mode);

@@ -37,7 +37,7 @@ def run() -> None:
     thread = Thread(target=server.run, daemon=True)
     thread.start()
     try:
-        for _ in range(100):
+        for _ in range(1200):
             if server.started:
                 break
             sleep(.1)

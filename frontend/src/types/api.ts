@@ -1,5 +1,5 @@
 export type Modality =
-  "text" | "image" | "audio" | "video" | "document" | "screenshot";
+  "text" | "image" | "video";
 export interface ApiResponse<T> {
   success: true;
   message: string;
@@ -75,6 +75,10 @@ export interface DetectionResult {
   analysis_id: string;
   modality: Modality;
   classification:
+    | "human_written"
+    | "ai_generated"
+    | "authentic"
+    | "synthetic"
     | "likely_authentic"
     | "likely_ai_generated"
     | "potentially_manipulated"

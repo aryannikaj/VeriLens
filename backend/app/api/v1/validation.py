@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Request, UploadFile
 
-from app.detectors.registry import screenshot_module, document_module, text_module, audio_module, MODULES, image_module, video_module
+from app.detectors.registry import text_module, MODULES, image_module, video_module
 from app.schemas.common import Module, Response
 from app.schemas.text import TextInput, TextReport
 from app.schemas.upload import FileReport
@@ -16,14 +16,8 @@ def register_file(module: Module) -> None:
     def validate(request: Request, file: UploadFile) -> Response[FileReport]:
         """Inspect one multipart file and discard it. No inference or safety guarantee."""
         report = validate_file(file, module, request.state.request_id)
-        if module.id == "screenshot":
-            report.model_status = screenshot_module().model_status
-        if module.id == "document":
-            report.model_status = document_module().model_status
         if module.id == "image":
             report.model_status = image_module().model_status
-        if module.id == "audio":
-            report.model_status = audio_module().model_status
         if module.id == "video":
             report.model_status = video_module().model_status
         return success(request, "Preliminary file validation completed", report)

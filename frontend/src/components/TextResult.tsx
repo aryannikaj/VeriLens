@@ -1,6 +1,7 @@
 import type { TextReport } from "../services/textDetectionService";
 
 export function TextResult({ report: r }: { report: TextReport }) {
+  const labels = { ai_generated: "AI-generated", human_written: "Human-written", inconclusive: "Inconclusive" };
   return (
     <section className="stack image-report" aria-label="Text analysis report">
       <div>
@@ -8,7 +9,8 @@ export function TextResult({ report: r }: { report: TextReport }) {
           {r.word_count.toLocaleString()} words · {r.character_count.toLocaleString()} characters ·{" "}
           {r.chunk_count} {r.chunk_count === 1 ? "chunk" : "chunks"} · {r.processing_time_ms.toFixed(1)} ms
         </small>
-        <h2 className={r.classification}>{r.classification}</h2>
+        <h2 className={r.classification}>{labels[r.classification]}</h2>
+        <p className="pilot">This detector can miss modern AI writing or flag human writing. The label is an estimate and cannot establish authorship.</p>
         {r.aggregate_score === null ? (
           <p>No score · {r.reason}</p>
         ) : (

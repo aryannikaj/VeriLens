@@ -1,0 +1,86 @@
+{
+  "test": {
+    "count": 10785,
+    "matrix": [
+      [
+        4651,
+        702
+      ],
+      [
+        795,
+        4637
+      ]
+    ],
+    "accuracy": 0.8611961057023644,
+    "precision": 0.8685147031279266,
+    "recall": 0.8536450662739322,
+    "f1": 0.8610156902794541,
+    "fpr": 0.1311414160283953,
+    "auc": 0.928838817482771,
+    "coverage": 0.5954566527584608,
+    "errors_at_app_cutoffs": 432
+  },
+  "matched_baseline": {
+    "count": 200,
+    "matrix": [
+      [
+        85,
+        15
+      ],
+      [
+        95,
+        5
+      ]
+    ],
+    "accuracy": 0.45,
+    "precision": 0.25,
+    "recall": 0.05,
+    "f1": 0.08333333333333333,
+    "fpr": 0.15,
+    "auc": 0.322,
+    "coverage": 0.975,
+    "errors_at_app_cutoffs": 108
+  },
+  "matched_new": {
+    "count": 200,
+    "matrix": [
+      [
+        85,
+        15
+      ],
+      [
+        20,
+        80
+      ]
+    ],
+    "accuracy": 0.825,
+    "precision": 0.8421052631578947,
+    "recall": 0.8,
+    "f1": 0.8205128205128205,
+    "fpr": 0.15,
+    "auc": 0.9289,
+    "coverage": 0.605,
+    "errors_at_app_cutoffs": 7
+  },
+  "jpeg75": {
+    "count": 200,
+    "matrix": [
+      [
+        85,
+        15
+      ],
+      [
+        20,
+        80
+      ]
+    ],
+    "accuracy": 0.825,
+    "precision": 0.8421052631578947,
+    "recall": 0.8,
+    "f1": 0.8205128205128205,
+    "fpr": 0.15,
+    "auc": 0.9285000000000001,
+    "coverage": 0.605,
+    "errors_at_app_cutoffs": 7
+  }
+}

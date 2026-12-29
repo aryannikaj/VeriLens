@@ -63,6 +63,4 @@ def validated_path(upload: UploadFile, module: Module, request_id: str) -> Itera
             sha256=digest.hexdigest(), checks=checks,
             configured_max_duration_seconds=module.max_duration_seconds,
             duration_validation="pending" if module.max_duration_seconds else None,
-            configured_max_pages=module.max_pages,
-            page_note="Page count depends on rendering." if ext == "docx" else None,
         ), path

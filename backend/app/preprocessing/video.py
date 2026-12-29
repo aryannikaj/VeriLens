@@ -8,7 +8,7 @@ from app.preprocessing.media import executable, run, LIMITS
 
 def source(path):
     # Force a local container reader, excluding playlist and network demuxers.
-    return [*LIMITS, "-f", "mov" if path.suffix == ".mp4" else "matroska", "-i", str(path)]
+    return [*LIMITS, "-f", "mov" if path.suffix.lower() == ".mp4" else "matroska", "-i", str(path)]
 
 
 def probe(path):
@@ -29,7 +29,7 @@ def probe(path):
     if max(duration, track) > settings.max_video_duration_seconds:
         raise Problem(422, "VIDEO_TOO_LONG", f"Maximum duration is {settings.max_video_duration_seconds} seconds.")
     allowed = {"vp8", "vp9", "av1"}
-    if path.suffix == ".mp4":
+    if path.suffix.lower() == ".mp4":
         allowed.update(("h264", "hevc", "mpeg4"))
     if stream.get("codec_name") not in allowed:
         raise Problem(415, "UNSUPPORTED_CODEC", "Try H.264 MP4 or VP9 WebM.")
@@ -49,6 +49,8 @@ def extract(path, directory, seconds):
                    "-frames:v", str(count), "-threads", "1", "-pix_fmt", "rgb24",
                    "-frame_pts", "1", "-f", "image2", str(directory / "%d.png")], 30)
     frames = sorted((int(p.stem) / 1_000_000, p) for p in directory.glob("*.png"))
-    if not frames or len(frames) > count or frames[-1][0] > seconds + .001:
+    # Allow small VFR container/PTS discrepancies without exceeding the upload limit.
+    latest = min(settings.max_video_duration_seconds, seconds + 0.1)
+    if not frames or len(frames) > count or frames[-1][0] > latest:
         raise Problem(422, "INVALID_VIDEO", "No usable video timeline could be decoded.")
     return frames

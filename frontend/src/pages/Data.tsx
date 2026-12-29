@@ -17,6 +17,10 @@ import { History } from "./History";
 export { History };
 interface Summary {
   total_scans: number;
+  human_written: number;
+  ai_generated: number;
+  authentic: number;
+  synthetic: number;
   likely_authentic: number;
   likely_ai_generated: number;
   potentially_manipulated: number;
@@ -35,7 +39,7 @@ function chart(group: Record<string, number>) {
   return Object.entries(group).map(([k, value], i) => ({
     name: k.replaceAll("_", " "),
     value,
-    fill: ["#488aff", "#20c7ca", "#9e86ff", "#efaf4a", "#ed7699", "#42cc91"][i],
+    fill: ["#eb6712", "#479a95", "#8874cb", "#efaf4a", "#ed7699", "#42cc91"][i],
   }));
 }
 function Distribution({
@@ -141,22 +145,22 @@ export default function Data({ analytics = false }) {
           {[
             "Total scans",
             "Potentially synthetic",
-            "Likely authentic",
+            "Likely authentic / human",
             "Inconclusive",
           ].map((s, i) => (
             <div key={s} className="panel">
               <p>{s}</p>
               <h2
                 style={{
-                  color: ["#568fff", "#ff7584", "#37ce9a", "#efaf4a"][i],
+                  color: ["#ff822e", "#ff7584", "#37ce9a", "#efaf4a"][i],
                 }}
               >
                 {
                   [
                     summary.total_scans,
-                    summary.likely_ai_generated +
+                    summary.synthetic + summary.ai_generated + summary.likely_ai_generated +
                       summary.potentially_manipulated,
-                    summary.likely_authentic,
+                    summary.authentic + summary.human_written + summary.likely_authentic,
                     summary.inconclusive,
                   ][i]
                 }
@@ -166,7 +170,7 @@ export default function Data({ analytics = false }) {
         </div>
       )}
       <small>
-        {analytics ? "Selected dates" : "All time"} · {summary.total_scans} completed · {summary.likely_ai_generated + summary.potentially_manipulated + summary.likely_authentic} classified · {summary.inconclusive} inconclusive · {summary.failed} failed
+        {analytics ? "Selected dates" : "All time"} · {summary.total_scans} completed · {summary.synthetic + summary.ai_generated + summary.authentic + summary.human_written + summary.likely_ai_generated + summary.potentially_manipulated + summary.likely_authentic} classified · {summary.inconclusive} inconclusive · {summary.failed} failed
       </small>
       <div className={analytics ? "panel" : "contents"}>
         {!analytics && <h3>Last 7 days (UTC)</h3>}
@@ -181,7 +185,7 @@ export default function Data({ analytics = false }) {
               <Line
                 type="monotone"
                 dataKey="Scans"
-                stroke="#488aff"
+                stroke="#eb6712"
                 strokeWidth={3}
               />
             </LineChart>

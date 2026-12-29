@@ -72,7 +72,7 @@ def save_detection_findings(db: Session, owner: UUID, key: UUID, items: list[Fin
     db.flush()
 
 
-def save_analysis_result(db: Session, owner: UUID, result: DetectionResult) -> None:
+def save_analysis_result(db: Session, owner: UUID, result: DetectionResult, *, metadata: dict | None = None) -> None:
     record = writable(db, owner, result.analysis_id)
     if record.modality != result.modality or result.classification == "analysis_failed":
         raise ValueError("Invalid result")
@@ -82,14 +82,21 @@ def save_analysis_result(db: Session, owner: UUID, result: DetectionResult) -> N
                 for f in result.findings]
     if findings:
         save_detection_findings(db, owner, record.id, findings)
+    if metadata is not None:
+        record.attributes = metadata
     record.status = "completed"
     for field in ("classification","model_score","score_type","model_name","model_version","processing_time_ms"):
         setattr(record, field, getattr(result, field))
     db.flush()
 
 
-def mark_analysis_failed(db: Session, owner: UUID, key: UUID) -> None:
+def mark_analysis_failed(db: Session, owner: UUID, key: UUID, *, reason: str | None = None,
+                         processing_time_ms: float | None = None) -> None:
     record = writable(db, owner, key)
+    if processing_time_ms is not None:
+        record.processing_time_ms = processing_time_ms
     record.status = "failed"
     record.classification = "analysis_failed"
+    if reason is not None:
+        record.attributes = {"reason": reason}
     db.flush()

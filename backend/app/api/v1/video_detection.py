@@ -1,3 +1,4 @@
+from typing import Literal
 from fastapi import APIRouter, Request
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
@@ -16,10 +17,10 @@ FORM = {"requestBody": {"required": True, "content": {"multipart/form-data": {"s
 
 
 @router.post("/detect/video", openapi_extra=FORM)
-async def detect_video(request: Request, user: Active, db: DB) -> Response[VideoReport]:
+async def detect_video(request: Request, user: Active, db: DB, mode: Literal["general", "facial", "combined"] = "combined") -> Response[VideoReport]:
     async with request.form(max_files=1, max_fields=0) as form:
         file = form.get("file")
         if not isinstance(file, UploadFile):
             raise Problem(422, "MISSING_VIDEO", "Select an MP4 or WebM video.")
-        report = await run_in_threadpool(analyze, db, user.id, file, request.state.request_id)
+        report = await run_in_threadpool(analyze, db, user.id, file, request.state.request_id, mode)
         return success(request, "Video analysis completed", report)

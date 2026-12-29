@@ -8,6 +8,30 @@ from app.detectors.image.result_processor import classify, scores
 from app.preprocessing.image_preprocessing import preprocess
 
 
+def test_whole_image_selection(monkeypatch):
+    """Unit double for face localization. No model weights required."""
+    from app.detectors.image import whole_image as whole
+    square = Image.new("RGB", (256, 256))
+    monkeypatch.setattr(whole, "has_portrait", lambda image: True)
+    assert whole.select_model(square, "JPEG") == "portrait_256"
+    assert whole.select_model(square, "PNG") == "general"
+    monkeypatch.setattr(whole, "has_portrait", lambda image: False)
+    assert whole.select_model(square, "JPEG") == "general"
+    assert whole.select_model(Image.new("RGB", (224, 400)), "WEBP") == "sdxl"
+    assert whole.select_model(Image.new("RGB", (400, 223)), "PNG") == "general"
+    assert loader.mapping("sdxl", {0:"artificial", 1:"human"}) == 0
+
+
+def test_missing_sdxl_fallback(monkeypatch):
+    """Unit doubles for an existing installation with only SigLIP available."""
+    from app.detectors.image import whole_image as whole
+    monkeypatch.setattr(loader, "status", lambda key: "not_downloaded")
+    monkeypatch.setattr(loader, "load", lambda key: key)
+    key, bundle, spec, warning = whole.prepare(Image.new("RGB", (320, 320)), "PNG")
+    assert key == bundle == "general" and spec == loader.SPECS["general"]
+    assert "SigLIP" in warning
+
+
 def test_portrait_routing():
     thumb = Image.new("RGB", (256, 200))
     half = (0, 0, 128, 200)
@@ -33,23 +57,22 @@ def test_absent(monkeypatch):
     assert result["classification"] == "inconclusive" and result["model_score"] is None
 
 
-def test_thresholds():
-    assert classify(.01,"facial") == classify(.2,"facial") == "inconclusive"
-    assert classify(0,"general") == classify(.2,"general") == "inconclusive"
-    assert classify(.799,"general") == "inconclusive"
-    assert classify(.8,"general") == classify(1,"general") == "inconclusive"
-    assert classify(.8,"facial") == "inconclusive"
-    assert classify(.3,"facial") == "inconclusive"
+@pytest.mark.parametrize("mode,low,high", [("general", .25, .90), ("facial", .20, .80)])
+def test_thresholds(mode, low, high):
+    assert classify(None, mode) == "inconclusive"
+    assert classify(0, mode) == classify(low, mode) == "authentic"
+    assert classify(low+.001, mode) == classify(high-.001, mode) == "inconclusive"
+    assert classify(high, mode) == classify(1, mode) == "synthetic"
     for bad in [-1,float("nan"),float("inf"),1.1]:
         with pytest.raises(ValueError):
             classify(bad,"general")
 
 
-@pytest.mark.parametrize("score,band", [(.2,"Low"),(.5,"Intermediate"),(.8,"High")])
+@pytest.mark.parametrize("score,band", [(.25,"Low"),(.8,"Intermediate"),(.9,"High")])
 def test_general_signal(score, band):
     from app.detectors.image.explanation import explain
     findings, _ = explain(dict(width=300,height=400,format="PNG"),
-                          {"synthetic_score":score}, "general", .2, .8)
+                          {"synthetic_score":score}, "general", .25, .9)
     assert [f.description for f in findings if f.finding_type=="signal"] == [band+" AI-generation signal"]
 
 

@@ -3,8 +3,8 @@ from typing import Literal, Self
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-Modality = Literal["image","video","audio","text","document","screenshot"]
-Label = Literal["likely_authentic","likely_ai_generated","potentially_manipulated","inconclusive","analysis_failed"]
+Modality = Literal["image","video","text"]
+Label = Literal["synthetic", "authentic", "ai_generated", "human_written", "likely_authentic","likely_ai_generated","potentially_manipulated","inconclusive","analysis_failed"]
 
 
 class Dates(BaseModel):

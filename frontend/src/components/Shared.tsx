@@ -4,21 +4,19 @@ import { detect, modules } from "../utils/routes";
 export function Logo() {
   return (
     <Link className="logo" to="/" aria-label="VeriLens AI home">
-      <svg
-        width="38"
-        height="38"
-        viewBox="0 0 40 40"
-        fill="none"
-        strokeWidth="3.6"
-        strokeLinecap="round"
-      >
-        <circle cx="18" cy="18" r="14" stroke="#397aff" />
-        <path d="M28 28L37 37" stroke="#397aff" />
-        <path d="M11 18l5 5 10-11" stroke="#48ddff" />
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#ff7300" />
+        {Array.from({ length: 6 }, (_, i) => (
+          <path
+            key={i}
+            transform={`rotate(${60 * i} 20 20)`}
+            stroke="var(--bg)"
+            strokeWidth="1.1"
+            d="M2.55 12.5 H24.33"
+          />
+        ))}
       </svg>
-      <span>
-        VeriLens <b>AI</b>
-      </span>
+      <span>VeriLens AI</span>
     </Link>
   );
 }

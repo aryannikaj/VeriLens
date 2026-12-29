@@ -13,4 +13,29 @@ From the repository root, put the listed MP4s by basename in .local/videoPilot. 
 
 ## Results
 
-32 training clips contributed 279 usable frames. All 18 test clips returned scores. At 0.5, the original mean correctly classified 12/18 (66.7%, ROC-AUC 0.741), with five false alarms and one missed manipulation. Video1 correctly classified 13/18 (72.2%, ROC-AUC 0.864), with three false alarms and two missed manipulations. See video_pilot/results.json. One extra correct prediction does not establish a reliable improvement. The application keeps both scores separate and all verdicts inconclusive.
+32 training clips contributed 279 usable frames. All 18 test clips returned scores. At 0.5, the original mean correctly classified 12/18 (66.7%, ROC-AUC 0.741), with five false alarms and one missed manipulation. Video1 correctly classified 13/18 (72.2%, ROC-AUC 0.864), with three false alarms and two missed manipulations. See video_pilot/results.json. One extra correct prediction does not establish a reliable improvement. These historical results used Haar crops. The application keeps all verdicts inconclusive.
+
+## Combined video reports
+
+POST /api/v1/detect/video accepts the multipart file field. The default mode=combined samples up to VIDEO_MAX_FRAMES (10 maximum) at the first available presentation timestamp in each equal time bin. mode=general disables faces. Explicit mode=facial runs only the facial detector. The original score fields use the facial median in that mode and the full-frame median otherwise. Disabled signals are null. A failed sample is excluded from its signal only and later frames still run. Each signal uses the median of its scored frames, averaging the two middle values for even counts. No usable scores yields null. Historical mean reports retain their original labels. The earlier mean-based benchmark below is preserved. Missing models never substitute for one another. No audio or motion analysis is performed.
+
+[SigLIP model card](https://huggingface.co/Ateeqq/ai-vs-human-image-detector/tree/60e82406916921b823616bee33397baab38af3f0) describes 60,000 generated and 60,000 human still images and reports overfitting concerns. The pinned local processor resizes and normalizes each RGB frame. The facial model receives only the largest suitable YuNet crop. Both models use their configured positive class. Scores cannot prove video origin.
+
+### Held-out rerun with YuNet
+
+Run backend/venv/Scripts/python.exe ml/evaluation/video_combined.py from the root with the local files above. [Per-frame and clip results](video_pilot/combined.json) use the same public, ungated CC BY-SA 4.0 source revision and eight-second excerpt method as the original pilot. All frames of a source stay together. The 18 clips (nine real and nine manipulated) were excluded from Video1 training, but were used in earlier tests. No fitting or threshold selection here.
+
+| Signal | Frames scored | Clips scored | TN / FP / FN / TP at 0.50 | Accuracy | ROC-AUC |
+|---|---:|---:|---|---:|---:|
+| Full frame | 180/180 | 18/18 | 1 / 8 / 1 / 8 | 50.0% | 0.519 |
+| Facial ViT | 179/180 | 18/18 | 4 / 5 / 1 / 8 | 66.7% | 0.716 |
+
+The 0.50 comparison is diagnostic only. App verdicts remain 100% inconclusive. This small face-manipulation collection cannot validate fully generated scenes. Evaluation on independently sourced, licensed text-to-video and image-to-video clips with matched real footage and compression remains pending. No decision thresholds have been validated.
+
+## Video1-YuNet
+
+The training scripts now call the same locate_video routine as the API. New caches use .yunet.npy to avoid mixing old Haar crops into training. The new face-swap coefficients use 318 frames from 32 training clips, with the original split and fitting settings. The API loads backend/app/detectors/image/video_yunet.npz after checking its SHA-256 digest. Keep the training output separate until evaluated and verified.
+
+On the same 18 held-out clips with YuNet crops, the old Haar-trained head had 3 false positives and 2 misses (ROC-AUC 0.827). The [retrained head](video_pilot_yunet/results.json) had 2 false positives and 3 misses (ROC-AUC 0.852). Both got 13/18 at the diagnostic 0.50 cutoff. These repeated comparisons do not establish a general accuracy improvement. The earlier combined.json contains the old head's scores.
+
+VIDEO_MAX_CONCURRENT_INFERENCES defaults to one independently of the image slot. A video and an image can now run concurrently, so allow memory for both. Configured video thresholds are recorded for research only. The verdict stays inconclusive.

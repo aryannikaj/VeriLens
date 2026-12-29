@@ -8,7 +8,7 @@ from app.schemas.history import Dates
 
 
 def summary(db: Session, owner: UUID, dates: Dates) -> dict[str,int]:
-    labels = ["likely_authentic","likely_ai_generated","potentially_manipulated","inconclusive"]
+    labels = ["synthetic","authentic","ai_generated","human_written","likely_authentic","likely_ai_generated","potentially_manipulated","inconclusive"]
     count = func.count(Record.id)
     query = select(count.filter(Record.status == "completed").label("total_scans"),
                    *(count.filter(Record.status=="completed", Record.classification == name).label(name) for name in labels),

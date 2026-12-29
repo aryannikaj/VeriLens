@@ -1,25 +1,21 @@
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  ScanFace,
   Menu,
   X,
-  ShieldCheck,
-  Layers,
   UploadCloud,
   Cpu,
   ScanSearch,
   ClipboardList,
 } from "lucide-react";
+import { Processor } from "../components/Processor";
 import { useState } from "react";
 import { Logo, Cards } from "../components/Shared";
 import { paths } from "../utils/routes";
 const links = (
   <>
-    <a href="#home">Home</a>
     <a href="#features">Features</a>
-    <a href="#steps">How It Works</a>
-    <a href="#about">About</a>
+    <a href="#steps">How it works</a>
   </>
 );
 export default function Home() {
@@ -29,17 +25,24 @@ export default function Home() {
       <header>
         <div className="wrap row justify-between">
           <Logo />
-          <nav className={open ? "open" : ""} onClick={() => set(false)}>
+          <nav
+            id="landing-nav"
+            className={open ? "open" : ""}
+            onClick={() => set(false)}
+          >
             {links}
           </nav>
           <div className="row">
-            <Link to={paths.login}>Sign In</Link>
+            <Link className="btn" to={paths.login}>
+              Sign in
+            </Link>
             <Link className="btn primary" to={paths.register}>
-              Get Started <ArrowRight size={16} />
+              Get started
             </Link>
             <button
               className="mobile"
               aria-label="Navigation"
+              aria-controls="landing-nav"
               aria-expanded={open}
               onClick={() => set(!open)}
             >
@@ -52,58 +55,29 @@ export default function Home() {
         <div className="stage">
           <div className="wrap hero">
             <div className="copy">
-              <span className="badge">
-                <ShieldCheck size={16} /> Multimodal Deepfake Detection
-              </span>
               <h1>
-                See Beyond
+                See beyond
                 <br />
-                <em>the Surface.</em>
+                the surface.
               </h1>
               <p>
-                Analyze images, videos, audio, text and documents for signs of
-                AI generation and digital manipulation.
+                Check your content for signs
+                <br /> of AI generation.
               </p>
-              <div className="row flex-wrap">
-                <Link className="btn primary" to={paths.dashboard}>
-                  Start Analysis <ArrowRight size={18} />
-                </Link>
-                <a className="btn" href="#features">
-                  <Layers size={17} />
-                  Explore Detection Modules
-                </a>
-              </div>
+              <Link className="btn primary" to="/detect/image">
+                Start analysis <ArrowRight strokeWidth={2.5} />
+              </Link>
             </div>
-            <div
-              className="portrait"
-              aria-label="Illustration of a facial scan"
-            >
-              <div className="frame">
-                <i />
-                <i />
-                <i />
-                <i />
-                <div className="laser" />
-              </div>
-              <span className="hud">
-                <ScanFace size={18} /> FACIAL MAPPING
-              </span>
-              <span className="hud bottom">
-                <b /> SCAN PREVIEW
-              </span>
-            </div>
+            <Processor animate />
           </div>
         </div>
         <section className="wrap" id="features">
-          <div className="kicker">Capabilities</div>
-          <h2>Detection Modules</h2>
+          <h2>Detection modules</h2>
           <Cards />
         </section>
         <section className="wrap" id="steps">
           <h2>How It Works</h2>
-          <p>
-            All six analysis tools run locally after sign-in.
-          </p>
+          <p>All three tools run locally after you sign in.</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
             {[UploadCloud, Cpu, ScanSearch, ClipboardList].map((Icon, i) => (
               <div key={i}>
@@ -112,10 +86,10 @@ export default function Home() {
                   0{i + 1} ·{" "}
                   {
                     [
-                      "Upload digital content",
-                      "AI-powered analysis",
-                      "Review detection findings",
-                      "Access the detailed report",
+                      "Choose a file or paste text",
+                      "Run the local detector",
+                      "Review scores and limitations",
+                      "Revisit reports in History",
                     ][i]
                   }
                 </h3>
@@ -126,18 +100,15 @@ export default function Home() {
         <section className="wrap" id="about">
           <h2>About VeriLens AI</h2>
           <p className="max-w-2xl">
-            VeriLens is an AI-assisted digital content analysis platform
-            designed to help people identify potentially suspicious content.
-            Automated detection is probabilistic and cannot guarantee
-            authenticity.
+            VeriLens checks for patterns associated with AI generation and
+            manipulation. Models can disagree or make mistakes. A score alone
+            cannot prove authenticity.
           </p>
         </section>
       </main>
       <footer className="wrap row flex-wrap">
         <Logo />
-        {links}
-        © {new Date().getFullYear()} VeriLens
-        AI
+        {links}© {new Date().getFullYear()} VeriLens AI
       </footer>
     </div>
   );

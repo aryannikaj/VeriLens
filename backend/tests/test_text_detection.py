@@ -7,7 +7,7 @@ import pytest
 
 from app.detectors.text import model
 from app.schemas.text_detection import ChunkScore
-from app.services.text_detection_service import aggregate
+from app.services.text_detection_service import aggregate, classify
 
 URL = "/api/v1/detect/text"
 # Original AI-written smoke fixture. No accuracy assertions.
@@ -57,6 +57,38 @@ def test_weighted_mean():
     assert aggregate(chunks) == pytest.approx(.4)
 
 
+@pytest.mark.parametrize("score,label", [
+    (None, "inconclusive"), (0, "human_written"), (.25, "human_written"),
+    (.25001, "inconclusive"), (.74999, "inconclusive"), (.75, "ai_generated"), (1, "ai_generated")
+])
+def test_text_thresholds(score, label):
+    assert classify(score) == label
+
+
+def test_isolated_slots(client, account):
+    from app.services import image_detection_service as image, text_detection_service as text
+    _, h, _ = account()
+    with image.slots:
+        assert client.post(URL, headers=h, json={"text":"Short text"}).status_code == 200
+    with text.slots:
+        assert client.post(URL, headers=h, json={"text":"Short text"}).status_code == 503
+
+
+def test_failure_after_detachment(client, account, db, monkeypatch):
+    """Controlled model failure with a detached ORM record."""
+    _, h, _ = account()
+    def fail(*args):
+        db.expunge_all()
+        raise RuntimeError("private input")
+    monkeypatch.setattr(model, "load", lambda: object())
+    monkeypatch.setattr(model, "predict", fail)
+    assert client.post(URL, headers=h, json={"text":GENERATED}).status_code == 503
+    row = client.get("/api/v1/history", headers=h).json()["data"]["items"][0]
+    assert row["status"] == "failed"
+    detail = client.get("/api/v1/history/"+row["id"], headers=h).json()["data"]
+    assert detail["metadata"] == {"reason":"Text analysis failed."}
+
+
 def test_missing_model(monkeypatch, tmp_path):
     monkeypatch.setattr(model, "DIRECTORY", tmp_path)
     monkeypatch.setattr(model, "_bundle", None)
@@ -69,8 +101,7 @@ def test_missing_model(monkeypatch, tmp_path):
 
 @pytest.mark.skipif(not (model.DIRECTORY / "tokenizer.json").exists(), reason="Install the text tokenizer")
 def test_tokenizer_round_trip():
-    from transformers import RobertaTokenizerFast
-    tokenizer = RobertaTokenizerFast.from_pretrained(model.DIRECTORY, local_files_only=True)
+    tokenizer = model.tokenizer_from_disk()
     text = ("“Café!” she said.\nWhy—really?  🌎\t" * 90) + "End."
     pieces = list(model.chunks(text, tokenizer))
     assert len(pieces) > 1
@@ -82,22 +113,30 @@ def test_tokenizer_round_trip():
 
 @pytest.mark.skipif(not os.getenv("TEXT_SMOKE"), reason="Set TEXT_SMOKE=1 for real CPU inference")
 def test_real_text(client, account):
+    assert model.status() == "ready"  # FastAPI startup already warmed the classifier
+    bundle = model.load()
+    assert bundle[1].config.label2id == {"HUMAN": 0, "AI": 1}
+    assert bundle[1].config.detector_temperature > 0
     with contextlib.redirect_stdout(io.StringIO()):
         import this
     human = codecs.decode(this.s, "rot13")  # Tim Peters, The Zen of Python
     _, h, _ = account()
     _, other, _ = account()
+    labels = []
     for label, text in [("human", human), ("generated", GENERATED), ("multi", (GENERATED + "\n") * 9)]:
         response = client.post(URL, headers=h, json={"text": text})
         assert response.status_code == 200, response.text
         report = response.json()["data"]
         print("TEXT_SMOKE", label, report["chunk_count"], report["aggregate_score"], report["processing_time_ms"])
-        assert report["classification"] == "inconclusive" and report["reason"] is None
+        assert report["classification"] == classify(report["aggregate_score"]) and report["reason"] is None
+        labels.append(report["classification"])
         assert report["chunk_count"] == len(report["chunks"]) > 0
         if label == "multi":
             assert report["chunk_count"] > 1
         count = sum(c["token_count"] for c in report["chunks"])
         tokenizer, classifier = model.load()
+        assert model.load() is bundle
+        assert tokenizer.encode(text, truncation=False, verbose=False)[0] == tokenizer.cls_token_id
         assert not classifier.training and classifier.device.type == "cpu"
         assert count == len(tokenizer.encode(text, add_special_tokens=False, verbose=False))
         expected = sum(c["score"] * c["token_count"] for c in report["chunks"]) / count
@@ -107,6 +146,8 @@ def test_real_text(client, account):
         saved = client.get(url, headers=h).json()["data"]
         assert saved["metadata"] == report and text[:20] not in str(saved)
         assert all(set(chunk) == {"token_count", "score"} for chunk in saved["metadata"]["chunks"])
-    assert client.get("/api/v1/analytics/summary", headers=h).json()["data"]["inconclusive"] == 3
+    summary = client.get("/api/v1/analytics/summary", headers=h).json()["data"]
+    for label in ("ai_generated", "human_written", "inconclusive"):
+        assert summary[label] == labels.count(label)
     modules = client.get("/api/v1/detect/modules").json()["data"]
     assert next(m for m in modules if m["id"] == "text")["model_status"] == "available"

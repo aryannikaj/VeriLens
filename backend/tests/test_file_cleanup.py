@@ -20,9 +20,9 @@ def test_exception(client, monkeypatch, tmp_path):
 
 
 def test_cleanup(client, tmp_path):
-    for name, data, code in [("example.pdf",b"%PDF-1.7",200),("bad.pdf",b"bad",415),
-                             ("../escape.pdf",b"%PDF-1.7",400)]:
-        response = client.post("/api/v1/validate/document", files={"file":(name,data,"application/pdf")})
+    for name, data, code in [("example.png",b"\x89PNG\r\n\x1a\n",200),("bad.png",b"bad",415),
+                             ("../escape.png",b"\x89PNG\r\n\x1a\n",400)]:
+        response = client.post("/api/v1/validate/image", files={"file":(name,data,"image/png")})
         assert response.status_code == code
-        assert not (tmp_path / "escape.pdf").exists()
+        assert not (tmp_path / "escape.png").exists()
         assert not list(settings.upload_directory.iterdir())

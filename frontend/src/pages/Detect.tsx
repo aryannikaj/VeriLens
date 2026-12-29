@@ -1,13 +1,12 @@
-import { ScreenshotResult } from "../components/ScreenshotResult";
-import { detectScreenshot, type ScreenshotReport } from "../services/screenshotDetectionService";
-import { DocumentResult } from "../components/DocumentResult";
-import { detectDocument, type DocumentReport } from "../services/documentDetectionService";
+import { NavLink } from "react-router-dom";
+import { detect, modules } from "../utils/routes";
 import { TextResult } from "../components/TextResult";
 import { detectText, type TextReport } from "../services/textDetectionService";
-import { AudioResult } from "../components/AudioResult";
-import { detectAudio, type AudioReport } from "../services/audioDetectionService";
 import { VideoResult } from "../components/VideoResult";
-import { detectVideo, type VideoReport } from "../services/videoDetectionService";
+import {
+  detectVideo,
+  type VideoReport,
+} from "../services/videoDetectionService";
 import { ImageResult, Preview } from "../components/ImageResult";
 import {
   detectImage,
@@ -15,7 +14,7 @@ import {
   type ImageReport,
 } from "../services/imageDetectionService";
 import { useState, useRef, useEffect } from "react";
-import { CloudUpload, ScanLine, Lock } from "lucide-react";
+import { ArrowUp, ScanLine, Lock } from "lucide-react";
 import type { Module } from "../types";
 import { usePreview } from "../hooks/usePreview";
 
@@ -28,15 +27,18 @@ export function Detect({ m }: { m: Module }) {
   const words = text.match(/[^\p{White_Space}\u001c-\u001f]+/gu)?.length || 0;
   const characters = Array.from(text).length;
   const tooLong = words > 5000 || characters > 50000;
-  const screenshot = m.name === "Screenshot";
-  const documentInput = m.name === "Document";
   const typing = m.name === "Text";
-  const audio = m.name === "Audio";
   const video = m.name === "Video";
   const image = m.name === "Image";
+  const [videoMode, setVideoMode] = useState<"combined" | "general">("combined");
   const [crop, setCrop] = useState(false);
+  const [review, setReview] = useState(false);
   const [mode, setMode] = useState<ImageMode>("general"),
-    [report, setReport] = useState<ScreenshotReport | DocumentReport | TextReport | ImageReport | AudioReport | VideoReport>(),
+    [report, setReport] = useState<
+      | TextReport
+      | ImageReport
+      | VideoReport
+    >(),
     [running, run] = useState(false);
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
@@ -61,15 +63,17 @@ export function Detect({ m }: { m: Module }) {
         return;
       }
       if (!input) return;
-      const result = screenshot
-        ? await detectScreenshot(input.file, controller.signal)
-        : documentInput
-        ? await detectDocument(input.file, controller.signal)
-        : audio
-        ? await detectAudio(input.file, controller.signal)
-        : video
-          ? await detectVideo(input.file, controller.signal)
-          : await detectImage(input.file, mode === "facial" && crop ? "facial_crop" : mode, controller.signal);
+      const result = video
+              ? await detectVideo(input.file, videoMode, controller.signal)
+              : await detectImage(
+                  input.file,
+                  crop
+                    ? mode === "facial"
+                      ? "facial_crop"
+                      : "portrait_256"
+                    : review && mode === "general" ? "general_review" : mode,
+                  controller.signal,
+                );
       if (!controller.signal.aborted) setReport(result.data);
     } catch (e) {
       if (!controller.signal.aborted) say((e as Error).message);
@@ -86,62 +90,41 @@ export function Detect({ m }: { m: Module }) {
     say("");
     choose(f);
   }
+  const submit = (
+    <button
+      className="primary btn submit-analysis"
+      disabled={busy || tooLong || running}
+      onClick={analyze}
+    >
+      <ScanLine size={18} className={running ? "animate-pulse" : ""} />
+      {running ? (
+        "Analyzing locally…"
+      ) : (
+        <>
+          <span>Analyze</span> {m.name.toLowerCase()}
+        </>
+      )}
+    </button>
+  );
   return (
-    <div className="max-w-4xl mx-auto stack">
-      <div className="panel stack">
-        <h2>{m.name} Detection</h2>
-        {image ? (
-          <fieldset disabled={running} className="stack gap-2">
-            <legend className="mb-2">Detection mode</legend>
-            <div className="mode-options">
-              {(["general", "facial"] as const).map((key) => (
-                <button
-                  key={key}
-                  aria-pressed={mode === key}
-                  onClick={() => {
-                    setMode(key);
-                    setCrop(false);
-                    setReport(undefined);
-                    say("");
-                  }}
-                >
-                  {key === "general"
-                    ? "AI-Generated Image Detection"
-                    : "Facial Deepfake Detection"}
-                </button>
-              ))}
-            </div>
-            {mode === "facial" && (
-              <label className="row">
-                <input type="checkbox" checked={crop} onChange={e => {
-                  setCrop(e.target.checked);
-                  setReport(undefined);
-                  say("");
-                }} />
-                Use experimental classifier for 256 × 256 face crops only
-              </label>
-            )}
-            <small>
-              {mode === "general"
-                ? "Analyze the entire image."
-                : crop ? "Score the selected face crop only."
-                : "The cyan box marks the face scored. A separate check looks for AI generation across the whole image."}
-            </small>
-          </fieldset>
-        ) : documentInput ? (
-          <small>PDF up to 10 pages · DOCX pagination varies · English OCR</small>
-        ) : typing ? (
+    <div className="analysis">
+      <nav className="tool-tabs" aria-label="Analysis tools">
+        {modules.map((tool) => (
+          <NavLink key={tool.name} to={detect(tool)}>
+            <tool.icon size={21} />
+            {tool.name}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="analysis-form">
+        {typing ? (
           <small>Experimental · English · At least 30 words for scoring</small>
-        ) : audio ? (
-          <small>Experimental · Speech only · 2.5–30 seconds</small>
-        ) : video ? <small>Experimental · Up to 10 sampled frames · No audio or motion analysis</small> : (
-          <small>Whole-image analysis · English OCR · Separate text scoring</small>
-        )}
-        <p>
-          {image
-            ? "Experimental classifier · A low score cannot verify authenticity."
-            : m.description}
-        </p>
+        ) : video ? (
+          <small>
+            Experimental · Up to 10 sampled frames · No audio or motion analysis
+          </small>
+        ) : null}
+        {!image && <p>{m.description}</p>}
         {typing ? (
           <>
             <textarea
@@ -191,7 +174,9 @@ export function Detect({ m }: { m: Module }) {
             />
             <button
               disabled={running}
-              className={"drop " + (drag ? "active" : "")}
+              className={
+                "drop " + (drag ? "active " : "") + (input ? "compact" : "")
+              }
               onClick={() => picker.current?.click()}
               onDragOver={(e) => {
                 e.preventDefault();
@@ -204,12 +189,22 @@ export function Detect({ m }: { m: Module }) {
                 change(e.dataTransfer.files[0]);
               }}
             >
-              <CloudUpload size={36} />
-              {busy
-                ? "Reading file…"
-                : input
-                  ? "Replace file"
-                  : "Drop a file here or browse"}
+              {!input && (
+                <span className="file-art">
+                  <ArrowUp size={36} />
+                </span>
+              )}
+              <strong>
+                {busy
+                  ? "Reading file…"
+                  : input
+                    ? "Replace file"
+                    : "Drop " +
+                      (image ? "an " : "a ") +
+                      m.name.toLowerCase() +
+                      " here"}
+              </strong>
+              {!input && <span className="btn">Choose file</span>}
               <small>
                 {m.formats} · Up to {m.mb} MB{" "}
                 {m.seconds && " · " + m.seconds + " seconds"}
@@ -226,17 +221,108 @@ export function Detect({ m }: { m: Module }) {
                     Remove
                   </button>
                 </div>
-                {m.name === "Audio" ? (
-                  <audio controls src={input.url} />
-                ) : m.name === "Video" ? (
+                {video ? (
                   <video controls src={input.url} />
-                ) : documentInput ? (
-                  <p>{input.info} selected. Active document content stays closed.</p>
                 ) : (
-                  <Preview url={input.url} report={report?.modality === "image" ? report : undefined} />
+                  <Preview
+                    url={input.url}
+                    report={report?.modality === "image" ? report : undefined}
+                  />
                 )}
               </>
             )}
+          </>
+        )}
+        {(image || video) && (
+          <>
+            <div className="analysis-controls">
+              <fieldset disabled={running} className="mode-select">
+                <legend className="sr-only">Detection mode</legend>
+                <span>Mode</span>
+                <div className="mode-options">
+                  {video ? (["combined", "general"] as const).map(key => (
+                    <button key={key} aria-pressed={videoMode === key}
+                      onClick={() => {
+                        setVideoMode(key);
+                        setReport(undefined);
+                        say("");
+                      }}>
+                      {key === "combined" ? "Full frames + faces" : "Full frames only"}
+                    </button>
+                  )) : (["general", "facial"] as const).map((key) => (
+                    <button
+                      key={key}
+                      aria-pressed={mode === key}
+                      onClick={() => {
+                        setMode(key);
+                        setCrop(false);
+                        setReview(false);
+                        setReport(undefined);
+                        say("");
+                      }}
+                    >
+                      {key === "general" ? "Entire image" : "Face only"}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              {submit}
+            </div>
+            {video ? <p>{videoMode === "combined"
+              ? "Checks each full frame and separately scores the largest suitable face when present."
+              : "Checks the entire scene in every sample without running face detection."}</p> :
+            <details className="crop-settings">
+              <summary>
+                Advanced options{crop && " · Crop classifier enabled"}{review && " · Second opinion enabled"}
+              </summary>
+              <label className="row">
+                <input
+                  type="checkbox"
+                  disabled={running}
+                  checked={crop}
+                  onChange={(e) => {
+                    setCrop(e.target.checked);
+                    setReview(false);
+                    setReport(undefined);
+                    say("");
+                  }}
+                />
+                {mode === "general"
+                  ? "Always use Portrait256 for a 256 × 256 JPEG face crop"
+                  : "Use experimental classifier for 256 × 256 face crops only"}
+              </label>
+              <small>
+                {mode === "general"
+                  ? crop
+                    ? "Use an original face crop. Resizing a larger photo can distort the score."
+                    : "Automatic model selection. Original 256 × 256 JPEGs with a detected face use Portrait256. Leave the box unchecked for other images."
+                  : crop
+                    ? "Score the selected face crop only."
+                    : "The cyan box marks the face scored. A separate check looks for AI generation across the whole image."}
+              </small>
+              {mode === "general" && (
+                <>
+                  <label className="row">
+                    <input
+                      type="checkbox"
+                      disabled={running}
+                      checked={review}
+                      onChange={(e) => {
+                        setReview(e.target.checked);
+                        setCrop(false);
+                        setReport(undefined);
+                        say("");
+                      }}
+                    />
+                    Add an experimental second opinion
+                  </label>
+                  <small>
+                    For photos at least 224 px on both sides and over 256 px on one side.
+                    Adds a local model check. Opposing signals make the result inconclusive.
+                  </small>
+                </>
+              )}
+            </details>}
           </>
         )}
         {(error || tooLong) && (
@@ -247,40 +333,32 @@ export function Detect({ m }: { m: Module }) {
                 : "Reduce your text to 50,000 characters.")}
           </p>
         )}
-        <p className="row">
+        <p className="row privacy">
           <Lock size={15} />
           {image
             ? "Analyze sends this image to the local API. The report and filename are saved. The image is discarded."
-            : documentInput ? "The local API saves the report and filename. Document contents and images are discarded."
-            : typing ? "Analyze sends text to the local API. Only the report is saved. Your writing is discarded."
-            : audio ? "Analyze sends the recording to the local API. The report and filename are saved. The recording is discarded."
-            : video ? "Analyze sends this video to the local API. Only the report and filename are saved. Video and frames are discarded." : "The local API saves the filename and report. The screenshot and recognized text are discarded."}
+            : typing
+              ? "The local API saves the report and discards your text."
+              : "The local API saves the report and filename. Video and frames are discarded."}
         </p>
-        <button
-          className="primary btn"
-          disabled={busy || tooLong || running}
-          onClick={analyze}
-        >
-          <ScanLine size={18} className={running ? "animate-pulse" : ""} />
-          {running ? "Analyzing locally…" : "Analyze"}
-        </button>
+        {!image && !video && submit}
         {running && (
-          <button onClick={() => {
-            active.current?.abort();
-            say("Stopped waiting. The server may still finish the scan. Check history before retrying.");
-          }}>Stop waiting</button>
+          <button
+            onClick={() => {
+              active.current?.abort();
+              say(
+                "Stopped waiting. The server may still finish the scan. Check history before retrying.",
+              );
+            }}
+          >
+            Stop waiting
+          </button>
         )}
-        <div role="status">
-          {msg}
-        </div>
-        {report?.modality === "screenshot" && <ScreenshotResult report={report} />}
-        {report?.modality === "document" && <DocumentResult report={report} />}
+        <div role="status">{msg}</div>
         {report?.modality === "text" && <TextResult report={report} />}
         {report?.modality === "image" && <ImageResult report={report} />}
-        {report?.modality === "audio" && <AudioResult report={report} />}
         {report?.modality === "video" && <VideoResult report={report} />}
       </div>
-
     </div>
   );
 }

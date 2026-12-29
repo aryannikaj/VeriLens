@@ -43,7 +43,6 @@ class Module(BaseModel):
     supported_formats: list[str]
     max_size_mb: int | None = None
     max_duration_seconds: int | None = None
-    max_pages: int | None = None
     max_words: int | None = None
     max_characters: int | None = None
     model_status: ModelStatus = "not_available"

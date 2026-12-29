@@ -2,7 +2,7 @@ import { request } from "./api";
 
 export interface TextReport {
   modality: "text";
-  classification: "inconclusive";
+  classification: "ai_generated" | "human_written" | "inconclusive";
   word_count: number;
   character_count: number;
   chunk_count: number;

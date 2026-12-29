@@ -4,7 +4,7 @@ from functools import lru_cache
 import hashlib
 
 from app.preprocessing.image_preprocessing import preprocess
-from .face_locator import locate
+from .face_locator import locate, locate_video
 from .result_processor import classify, scores
 
 
@@ -37,19 +37,20 @@ def video_head():
     from io import BytesIO
     import numpy as np
     try:
-        raw = Path(__file__).with_name("video1.npz").read_bytes()
+        raw = Path(__file__).with_name("video_yunet.npz").read_bytes()
     except OSError:
         return None
-    if hashlib.sha256(raw).hexdigest() != "2c08a5dc277e0779fa51724557018e4d4a6f6e3858711ce895e3f45254dbaf7f":
+    if hashlib.sha256(raw).hexdigest() != "5ad9e80eed405978b9e8f362df6e8403c98dfb5b7cbf7bf19853e1eb2cc98265":
         return None
     with np.load(BytesIO(raw), allow_pickle=False) as params:
         return params["weight"], params["bias"].item()
 
 
-def predict(image, mode, bundle, *, portrait=False, cropped=False, video=False):
+def predict(image, mode, bundle, *, portrait=False, cropped=False, video=False, features=None):
     """SigLIP and the facial ViT use distinct processors and label maps."""
     import torch
-    count, box = locate(image) if mode == "facial" else (None, None)
+    locator = locate_video if video else locate
+    count, box = locator(image) if mode == "facial" else (None, None)
     region = "full_image" if mode == "general" else "largest_face" if box else "none"
     output = dict(synthetic_score=None, other_class_score=None, raw_model_label=None)
     elapsed = None
@@ -72,6 +73,11 @@ def predict(image, mode, bundle, *, portrait=False, cropped=False, video=False):
                 features = torch.cat([states[6][:,1:].mean(1), states[-1][:,0]], 1)
                 weight, bias = probe
                 output["swap_score"] = torch.sigmoid(features @ features.new_tensor(weight) + bias).item()
+            elif features is not None and mode == "general":
+                result = bundle.model(pixel_values=tensor, output_hidden_states=True)
+                logits = result.logits
+                margin = logits[0, bundle.positive] - logits[0, 1 - bundle.positive]
+                features.append((result.hidden_states[-1].mean(1)[0].float().cpu().numpy(), margin.item()))
             elif head is None:
                 logits = bundle.model(pixel_values=tensor).logits
             else:

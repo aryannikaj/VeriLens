@@ -16,7 +16,7 @@ class Finding(BaseModel):
 class DetectionResult(BaseModel):
     analysis_id: UUID
     modality: str
-    classification: Literal["likely_authentic", "likely_ai_generated",
+    classification: Literal["synthetic", "authentic", "ai_generated", "human_written", "likely_authentic", "likely_ai_generated",
                             "potentially_manipulated", "inconclusive", "analysis_failed"]
     model_score: float | None = None
     score_type: str | None = None

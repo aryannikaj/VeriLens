@@ -1,3 +1,4 @@
+import { Processor } from "../components/Processor";
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
 import { registerAccount } from "../services/authService";
@@ -16,7 +17,8 @@ export function Auth({ register = false }) {
   if (user) return <Navigate to={paths.dashboard} replace />;
   const title = register ? "Create Account" : "Sign In";
   return (
-    <main className="min-h-screen grid place-items-center p-5">
+    <main className="auth-page">
+      <Processor />
       <form
         className="panel stack w-full max-w-md"
         noValidate
@@ -67,7 +69,11 @@ export function Auth({ register = false }) {
       >
         <Logo />
         <h2>{title}</h2>
-        {expired && !register && <p role="alert">Your session expired or is no longer valid. Sign in again.</p>}
+        {expired && !register && (
+          <p role="alert">
+            Your session expired or is no longer valid. Sign in again.
+          </p>
+        )}
         <p>
           {register
             ? "Use a password with 12–128 characters."

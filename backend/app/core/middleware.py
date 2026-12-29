@@ -68,7 +68,7 @@ class RequestContext:
             await response(scope, receive, respond)
 
         try:
-            if request.method == "POST" and scope["path"].startswith((settings.api_prefix + "/validate/", settings.api_prefix + "/detect/image", settings.api_prefix + "/detect/video", settings.api_prefix + "/detect/audio", settings.api_prefix + "/detect/document", settings.api_prefix + "/detect/screenshot")):
+            if request.method == "POST" and scope["path"].startswith((settings.api_prefix + "/validate/", settings.api_prefix + "/detect/image", settings.api_prefix + "/detect/video")):
                 length = request.headers.get("content-length")
                 if length is not None:
                     if not length.isascii() or not length.isdigit() or len(length) > 20:

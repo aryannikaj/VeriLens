@@ -1,0 +1,200 @@
+[
+  {
+    "id": "NHQ202604070001",
+    "label": 0,
+    "scores": {
+      "sdxl": {
+        "score": 0.9839336276054382,
+        "decision": 1
+      },
+      "smogy": {
+        "score": 4.3144635242242657e-07,
+        "decision": 0
+      },
+      "general": {
+        "score": 0.9999752044677734,
+        "decision": 1
+      },
+      "ensemble": {
+        "score": 0.4607925379466989,
+        "decision": -1
+      }
+    }
+  },
+  {
+    "id": "NHQ202604070020",
+    "label": 0,
+    "scores": {
+      "sdxl": {
+        "score": 0.97525954246521,
+        "decision": 1
+      },
+      "smogy": {
+        "score": 7.0530217222142255e-09,
+        "decision": 0
+      },
+      "general": {
+        "score": 0.9995802044868469,
+        "decision": 1
+      },
+      "ensemble": {
+        "score": 0.07097739092951207,
+        "decision": 0
+      }
+    }
+  },
+  {
+    "id": "NHQ202604090001",
+    "label": 0,
+    "scores": {
+      "sdxl": {
+        "score": 0.34262794256210327,
+        "decision": -1
+      },
+      "smogy": {
+        "score": 1.8123768313671462e-05,
+        "decision": 0
+      },
+      "general": {
+        "score": 0.9997941851615906,
+        "decision": 1
+      },
+      "ensemble": {
+        "score": 0.1622863241720311,
+        "decision": 0
+      }
+    }
+  },
+  {
+    "id": "NHQ202604090002",
+    "label": 0,
+    "scores": {
+      "sdxl": {
+        "score": 0.07808719575405121,
+        "decision": -1
+      },
+      "smogy": {
+        "score": 6.788056339246396e-08,
+        "decision": 0
+      },
+      "general": {
+        "score": 0.999687671661377,
+        "decision": 1
+      },
+      "ensemble": {
+        "score": 0.057118318005024885,
+        "decision": 0
+      }
+    }
+  },
+  {
+    "id": "generated-0",
+    "label": 1,
+    "scores": {
+      "sdxl": {
+        "score": 0.7312026619911194,
+        "decision": -1
+      },
+      "smogy": {
+        "score": 0.9999456405639648,
+        "decision": 1
+      },
+      "general": {
+        "score": 0.9985834360122681,
+        "decision": 1
+      },
+      "ensemble": {
+        "score": 0.967736444911045,
+        "decision": 1
+      }
+    }
+  },
+  {
+    "id": "generated-1",
+    "label": 1,
+    "scores": {
+      "sdxl": {
+        "score": 0.00038572773337364197,
+        "decision": -1
+      },
+      "smogy": {
+        "score": 0.001366718439385295,
+        "decision": 0
+      },
+      "general": {
+        "score": 0.999605119228363,
+        "decision": 1
+      },
+      "ensemble": {
+        "score": 0.10739868834225993,
+        "decision": 0
+      }
+    }
+  },
+  {
+    "id": "generated-2",
+    "label": 1,
+    "scores": {
+      "sdxl": {
+        "score": 0.9598854780197144,
+        "decision": 1
+      },
+      "smogy": {
+        "score": 0.569116473197937,
+        "decision": -1
+      },
+      "general": {
+        "score": 0.9969105124473572,
+        "decision": 1
+      },
+      "ensemble": {
+        "score": 0.482896202035249,
+        "decision": -1
+      }
+    }
+  },
+  {
+    "id": "generated-3",
+    "label": 1,
+    "scores": {
+      "sdxl": {
+        "score": 0.9999079704284668,
+        "decision": -1
+      },
+      "smogy": {
+        "score": 3.604758239816874e-05,
+        "decision": 0
+      },
+      "general": {
+        "score": 0.0038229073397815228,
+        "decision": 0
+      },
+      "ensemble": {
+        "score": 0.7196365186461745,
+        "decision": -1
+      }
+    }
+  },
+  {
+    "id": "c0fd45bb6e60bac54e7532ced73d5ed23f73e57ac7c69f779f4f26615bd97da8",
+    "label": 1,
+    "scores": {
+      "sdxl": {
+        "score": 0.9992938041687012,
+        "decision": 1
+      },
+      "smogy": {
+        "score": 0.04023231565952301,
+        "decision": 0
+      },
+      "general": {
+        "score": 0.999819815158844,
+        "decision": 1
+      },
+      "ensemble": {
+        "score": 0.7668515397796881,
+        "decision": -1
+      }
+    }
+  }
+]

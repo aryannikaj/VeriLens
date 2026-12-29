@@ -104,6 +104,10 @@ export function History({ recent = false }) {
           <select {...field("classification")} aria-label="Classification">
             <option value="">All results</option>
             {[
+              "human_written",
+              "ai_generated",
+              "authentic",
+              "synthetic",
               "likely_authentic",
               "likely_ai_generated",
               "potentially_manipulated",
