@@ -1,10 +1,12 @@
-# Image detection · Phase 4
+# Image detection
+
+> Historical notes. For current setup, supported features and commands, use the [project README](../README.md).
 
 **Experimental. Both classifiers missed all four generated portraits at a binary threshold of 0.50.** A low score cannot establish authenticity. This is a working local inference and evaluation project. It is unsuitable for decisions about a person's identity, credibility or conduct.
 
 ## Run on this Windows machine
 
-The project already has a Python 3.11 environment, downloaded weights and a local database. Check PostgreSQL with the first command. Start it only if stopped. See [database setup](PHASE3.md) for a fresh environment. Do not recreate an existing database.
+The project already has a Python 3.11 environment, downloaded weights and a local database. Check PostgreSQL with the first command. Start it only if stopped. See [database setup](accounts.md) for a fresh environment. Do not recreate an existing database.
 
 ```powershell
 cd "D:\VeriLens AI"
@@ -45,7 +47,7 @@ Open [Image Detection](http://127.0.0.1:5180/detect/image), sign in and choose a
 | Full image | [dima806/ai_vs_human_generated_image_detection](https://huggingface.co/dima806/ai_vs_human_generated_image_detection/tree/341594f2b003d185db789becf48a2286c177b926) | 341594f2b003d185db789becf48a2286c177b926 | 1 AI-generated | 0 human |
 | Facial | [shunda012/vit-deepfake-detector](https://huggingface.co/shunda012/vit-deepfake-detector/tree/2e4603843cfc4f3458cfe3f672cdb22869c89a3e) | 2e4603843cfc4f3458cfe3f672cdb22869c89a3e | 0 fake | 1 real |
 
-Both model cards declare Apache-2.0. Each model.safetensors weighs 343,223,968 bytes. The [manifest](backend/app/detectors/image/manifest.json) records SHA-256 digests for the weights, README, model and processor configs. The downloader verifies each digest before installation. The loader verifies again, restricts loading to local safetensors and built-in ViT classes with remote code disabled, checks loading diagnostics, labels and processor size, and caches one model per mode under a lock. It never downloads on a request.
+Both model cards declare Apache-2.0. Each model.safetensors weighs 343,223,968 bytes. The [manifest](../backend/app/detectors/image/manifest.json) records SHA-256 digests for the weights, README, model and processor configs. The downloader verifies each digest before installation. The loader verifies again, restricts loading to local safetensors and built-in ViT classes with remote code disabled, checks loading diagnostics, labels and processor size, and caches one model per mode under a lock. It never downloads on a request.
 
 The authors performed transfer learning by adapting existing vision models for binary classification. The general model card warns about drift as generators improve. The facial author describes LoRA fine-tuning using a subset of DeepFakeFace that includes synthesis and editing. The project did not train these checkpoints. VeriLens implements acquisition, verification, safe input handling, region selection, inference, reporting, storage, testing and evaluation.
 
@@ -65,7 +67,7 @@ MODEL_DEVICE defaults to cpu. auto uses CUDA only when PyTorch reports it availa
 
 ## API and persistence
 
-Use [Swagger](http://localhost:8000/docs) to log in, authorize with the bearer token and try **POST /api/v1/detect/image**. Supply multipart field file and optional mode general (default) or facial. Do not set the multipart boundary by hand. In PowerShell 7, with the authenticated $headers from [Phase 3](PHASE3.md), run from the project root.
+Use [Swagger](http://localhost:8000/docs) to log in, authorize with the bearer token and try **POST /api/v1/detect/image**. Supply multipart field file and optional mode general (default) or facial. Do not set the multipart boundary by hand. In PowerShell 7, with the authenticated $headers from [Phase 3](accounts.md), run from the project root.
 
 ```powershell
 $form = @{ file=Get-Item ".\ml\datasets\image\NHQ202604090002.jpg"; mode="facial" }
@@ -94,13 +96,13 @@ npm.cmd run build
 npm.cmd run smoke
 ```
 
-The smoke script creates two temporary accounts on the isolated test server and removes them. The offline model check uses one NASA portrait and runs four times per mode. The [recorded benchmark](ml/evaluation/image/benchmark.json) measured 227.14 ms general and 331.72 ms facial median for the last three passes, excluding decoding and database writes. Initial loading took about 12.06 seconds for the first model including imports and 0.54 seconds for the second in the same process. Times vary by machine and load.
+The smoke script creates two temporary accounts on the isolated test server and removes them. The offline model check uses one NASA portrait and runs four times per mode. The [recorded benchmark](../ml/evaluation/image/benchmark.json) measured 227.14 ms general and 331.72 ms facial median for the last three passes, excluding decoding and database writes. Initial loading took about 12.06 seconds for the first model including imports and 0.54 seconds for the second in the same process. Times vary by machine and load.
 
 ## Pilot evaluation
 
-[Dataset manifest](ml/evaluation/image/evaluation_config.json) · [General report](ml/evaluation/image/results/general/evaluation_report.md) · [Facial report](ml/evaluation/image/results/facial/evaluation_report.md) · [Experiment notebook](ml/notebooks/image_model_experiments.ipynb)
+[Dataset manifest](../ml/evaluation/image/evaluation_config.json) · [General report](../ml/evaluation/image/results/general/evaluation_report.md) · [Facial report](../ml/evaluation/image/results/facial/evaluation_report.md) · [Experiment notebook](../ml/notebooks/image_model_experiments.ipynb)
 
-Four April 2026 NASA/Bill Ingalls photographs and four panels of a single newly generated portrait sheet were used for a fixed test only. See [dataset notes](ml/datasets/image/README.md). Both source sets postdate the model revisions. Familiar identities, backgrounds and training methods cannot be ruled out. Different compression and framing are confounders. The test contains no verified face swaps or inpainted faces. It cannot support a broad reliability claim. The suggested 200 samples per task, multiple generators and independent real manipulation benchmark remain pending.
+Four April 2026 NASA/Bill Ingalls photographs and four panels of a single newly generated portrait sheet were used for a fixed test only. See [dataset notes](../ml/datasets/image/README.md). Both source sets postdate the model revisions. Familiar identities, backgrounds and training methods cannot be ruled out. Different compression and framing are confounders. The test contains no verified face swaps or inpainted faces. It cannot support a broad reliability claim. The suggested 200 samples per task, multiple generators and independent real manipulation benchmark remain pending.
 
 | Baseline metric | General | Facial |
 |---|---:|---:|

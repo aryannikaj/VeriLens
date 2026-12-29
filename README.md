@@ -1,21 +1,10 @@
 # VeriLens AI
 
-**Image detection** automatically selects Portrait256 for detected faces in 256 × 256 JPEGs. Use the checkbox to force this model if the locator misses an original face crop. Larger images use Organika's SDXL detector for noncommercial use. Small or narrow images use SigLIP. [See selection rules and results](ml/evaluation/GENERAL.md).
+VeriLens checks images, short videos and English text for signs of AI generation. It runs models locally and saves reports so you can compare results without keeping the original uploads.
 
-**Facial detection** scores the largest detected face separately. Opposing high and low signals from the face and whole image give an inconclusive result. All labels are provisional. A low score cannot establish authenticity.
+A high score can be wrong. In an early [video test](ml/evaluation/VIDEO.md), the detector frequently flagged real clips. In a separate [image test](docs/evaluation.md), both original classifiers missed all four generated portraits at a 0.50 cutoff.
 
-**Video update** — Each scan scores full frames. The default adds separate largest-face scores when possible. The [18-clip evaluation](ml/evaluation/VIDEO.md) found frequent false positives. All scores are uncalibrated and the verdict remains inconclusive.
-
-
-**Optional face crop experiment** — in Image → Facial Deepfake Detection, select the 256 × 256 classifier for already cropped faces. The API accepts multipart mode `facial_crop` and records facial reports with model ID `VeriLens/face16`. [Dataset checks, measurements and reproduction](ml/evaluation/kaggle/README.md).
-
-**Portrait update** — [results and limitations](ml/evaluation/portrait14/README.md). Facial image mode uses an additional locally trained classifier for tight single-face crops and selected small portraits. The eight-image pilot below describes the original checkpoints.
-
-VeriLens lets signed-in users check images, videos and English text for signs of AI generation. All inference runs locally. Scores cannot establish authenticity.
-
-**The central finding:** at a fixed 0.50 evaluation cutoff, both original image models missed all four generated portraits in a small pilot. A low score is weak evidence. Read the [evaluation](PHASE12.md) before interpreting a result.
-
-[Interview guide and demo](INTERVIEW.md) · [Saved reports](PHASE11.md) · [Test commands and evaluation](PHASE12.md)
+[Setup](#windows-powershell) · [Project walkthrough](docs/walkthrough.md) · [Saved reports](docs/reports.md) · [Evaluation notes](docs/evaluation.md)
 
 ## What works
 
@@ -23,15 +12,19 @@ VeriLens lets signed-in users check images, videos and English text for signs of
 
 |Workflow and guide|Default input limits|What the result covers|
 |---|---|---|
-|[Image](PHASE4.md)|JPG/JPEG, PNG, WebP, 10 MiB|Whole image or largest suitable face. Standard facial mode also checks the whole image when a face is scored. The dedicated crop mode scores only the face. No suitable face gives a null facial score.|
+|[Image](docs/image-detection.md)|JPG/JPEG, PNG, WebP, 10 MiB|Whole image or largest suitable face. Standard facial mode also checks the whole image when a face is scored. The dedicated crop mode scores only the face. No suitable face gives a null facial score.|
 |[Video](ml/evaluation/VIDEO.md)|MP4/WebM, 50 MiB, 20 s|Up to ten samples. Full-frame and optional facial medians are reported separately.|
-|[Text](PHASE7.md)|5,000 words and 50,000 characters|English, at least 30 words containing letters for scoring. Token-weighted chunk scores from ModernBERT.|
+|[Text](docs/text-detection.md)|5,000 words and 50,000 characters|English, at least 30 words containing letters for scoring. Token-weighted chunk scores from ModernBERT.|
 
 Still images are limited to 20 million decoded pixels and 32,768 pixels per side. Animation is rejected. A supported container can still have an unsupported codec. Try H.264 MP4 or VP9 WebM. The UI uses the default limits. Keep it aligned if changing backend settings.
 
 **Limitations** — Scores are uncalibrated. Image and text bands are preliminary. Video verdicts remain inconclusive.
 
 **Planned improvements** — collect independent labeled datasets, separate related sources and identities across splits, validate thresholds on development data, then measure results on untouched test data. Review error rates across generators, languages and compression levels before expanding claims.
+
+## Image models
+
+The [routing rules](ml/evaluation/GENERAL.md) select Portrait256 for detected faces in 256 × 256 JPEGs, SigLIP for small or narrow images and the noncommercial SDXL detector for larger images. Facial mode also supports [tight portraits](ml/evaluation/portrait14/README.md) and an optional [256 × 256 crop classifier](ml/evaluation/kaggle/README.md).
 
 ## Architecture
 

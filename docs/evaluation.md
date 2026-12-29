@@ -1,12 +1,14 @@
-# Phase 12 · Local reliability checks
+# Local reliability checks
+
+> Historical notes. For current setup, supported features and commands, use the [project README](../README.md).
 
 ## Evaluation design
 
-[Portrait pilot v1 sources and usage](ml/datasets/image/README.md) · [Fixed manifest](ml/evaluation/image/evaluation_config.json)
+[Portrait pilot v1 sources and usage](../ml/datasets/image/README.md) · [Fixed manifest](../ml/evaluation/image/evaluation_config.json)
 
 The evaluation uses all four April 2026 NASA HQ portrait search matches credited to NASA/Bill Ingalls (label 0) and all four panels of one original OpenAI imagegen sheet (label 1, generator version unknown). These educational fixtures were fixed in Phase 4. All eight are test-only. No local training, validation, fitting or threshold changes took place. This is a repeatability check on previously seen examples. The four generated panels share a source and all photographs share a photographer. The source files postdate the checkpoints, but training identity overlap cannot be ruled out. No face swaps are represented. Independent generalization evaluation remains pending for both image models.
 
-[General predictions](ml/evaluation/phase12/general/predictions.csv) · [General metrics](ml/evaluation/phase12/general/metrics.json) · [Facial predictions](ml/evaluation/phase12/facial/predictions.csv) · [Facial metrics](ml/evaluation/phase12/facial/metrics.json)
+[General predictions](../ml/evaluation/phase12/general/predictions.csv) · [General metrics](../ml/evaluation/phase12/general/metrics.json) · [Facial predictions](../ml/evaluation/phase12/facial/predictions.csv) · [Facial metrics](../ml/evaluation/phase12/facial/metrics.json)
 
 The JSON files record model revisions and paired changes. Each folder includes plots and a per-variant report. Binary evaluation uses a fixed 0.50 cutoff on scored samples. Matrices use actual rows and predicted columns in label order 0, 1. Coverage measures how often the application's separate preliminary 0.20/0.80 rules returned a class. It includes all samples in the denominator.
 

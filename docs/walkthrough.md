@@ -1,8 +1,8 @@
-# VeriLens AI · Placement interview guide
+# VeriLens AI · Project walkthrough
 
-[Setup and API reference](README.md) · [Measured results and commands](PHASE12.md)
+[Setup and API reference](../README.md) · [Measured results and commands](evaluation.md)
 
-## A 60–90 second explanation
+## Overview
 
 I built VeriLens AI because a single “real or fake” badge can hide what an automated tool actually inspected. My goal was to let someone upload content, see which checks ran and review the evidence later without keeping their original file.
 
@@ -14,9 +14,9 @@ The most important result came from evaluation. Both original image models misse
 
 ## Walk through one request
 
-1. The user selects a video. React checks size and duration, shows a temporary preview and sends FormData through the [API client](frontend/src/services/api.ts). The browser sets the multipart boundary. Text instead uses JSON.
+1. The user selects a video. React checks size and duration, shows a temporary preview and sends FormData through the [API client](../frontend/src/services/api.ts). The browser sets the multipart boundary. Text instead uses JSON.
 2. FastAPI matches the specific route before the generic fallback. The authentication dependency verifies the bearer token, resolves an active user and supplies the database session. The client never selects the owner.
-3. The [video service](backend/app/services/video_detection_service.py) validates the upload, probes actual duration and samples frames. Shared inference capacity bounds simultaneous work. Temporary media is cleaned up on success and handled errors.
+3. The [video service](../backend/app/services/video_detection_service.py) validates the upload, probes actual duration and samples frames. Shared inference capacity bounds simultaneous work. Temporary media is cleaned up on success and handled errors.
 4. The service records scores, timestamps, coverage and limitations. A validation rejection may leave no history entry. A processing failure can be stored as failed. A completed report can be inconclusive.
 5. History loads the saved record using its ID and owner. Printing uses this report in the browser. Analytics queries group records in PostgreSQL using UTC creation dates.
 
@@ -43,17 +43,17 @@ The most important result came from evaluation. Both original image models misse
 
 
 
-**Did the video changes help?** I trained a logistic classifier on 32 clips and tested on 18 clips with separate subject IDs. At an experimental 0.50 cutoff, correct predictions rose from 12 to 13. False alarms fell from five to three but missed fakes rose from one to two. I kept the scores separate because this small [video pilot](ml/evaluation/VIDEO.md) cannot establish a general improvement.
+**Did the video changes help?** I trained a logistic classifier on 32 clips and tested on 18 clips with separate subject IDs. At an experimental 0.50 cutoff, correct predictions rose from 12 to 13. False alarms fell from five to three but missed fakes rose from one to two. I kept the scores separate because this small [video pilot](../ml/evaluation/VIDEO.md) cannot establish a general improvement.
 
 **What does a green readiness check prove?** The API could reach PostgreSQL. I check the component states separately and use a real sample to confirm inference. A cold checkpoint can show `not_loaded` before its first request.
 
-**What did you build yourself?** I integrated pretrained checkpoints, preprocessing, authentication, reports and tests. I also trained a logistic classifier on frozen facial ViT features for [tight portraits](ml/evaluation/portrait14/README.md). It failed on wider photographs and has no independent accuracy estimate.
+**What did you build yourself?** I integrated pretrained checkpoints, preprocessing, authentication, reports and tests. I also trained a logistic classifier on frozen facial ViT features for [tight portraits](../ml/evaluation/portrait14/README.md). It failed on wider photographs and has no independent accuracy estimate.
 
-**How are accounts and reports related?** [Users](backend/app/models/user.py) have one preferences record and many analysis records. Each analysis can have multiple detection findings. The tables are `users`, `user_preferences`, `analysis_records` and `detection_findings`. Common fields include status, classification, model revision and timing. JSONB holds modality-specific details. Deleting an analysis cascades to findings.
+**How are accounts and reports related?** [Users](../backend/app/models/user.py) have one preferences record and many analysis records. Each analysis can have multiple detection findings. The tables are `users`, `user_preferences`, `analysis_records` and `detection_findings`. Common fields include status, classification, model revision and timing. JSONB holds modality-specific details. Deleting an analysis cascades to findings.
 
-**How does login work?** Argon2id verifies a stored password hash. The server issues an HS256 JWT with a UUID subject, issuer, audience, issue time, expiry and token ID. The default lifetime is 60 minutes. The client holds it in memory, so reload requires signing in again. Logout clears the client session. There is no server-side token revocation list. See [security code](backend/app/core/security.py).
+**How does login work?** Argon2id verifies a stored password hash. The server issues an HS256 JWT with a UUID subject, issuer, audience, issue time, expiry and token ID. The default lifetime is 60 minutes. The client holds it in memory, so reload requires signing in again. Logout clears the client session. There is no server-side token revocation list. See [security code](../backend/app/core/security.py).
 
-**Can changing an analysis ID expose someone else's report?** The [repository](backend/app/repositories/analysis_repository.py) filters on both ID and owner for detail and deletion. An inaccessible record returns 404. The browser prints only the loaded report. Tests exercise two accounts.
+**Can changing an analysis ID expose someone else's report?** The [repository](../backend/app/repositories/analysis_repository.py) filters on both ID and owner for detail and deletion. An inaccessible record returns 404. The browser prints only the loaded report. Tests exercise two accounts.
 
 **What are logits and scores?** Logits are raw classifier outputs. Softmax converts them to relative class scores summing to one. Each checkpoint's label mapping determines which output to report. A 0.90 score does not establish a 90% chance that the content is fake. Calibration would require representative held-out data.
 
@@ -80,7 +80,7 @@ The most important result came from evaluation. Both original image models misse
 
 ## Five-minute demonstration
 
-1. **Before presenting** — use the [startup steps](README.md), confirm database connectivity and check component states. Keep the included image and a non-sensitive English paragraph ready. Allow time for the first model load.
+1. **Before presenting** — use the [startup steps](../README.md), confirm database connectivity and check component states. Keep the included image and a non-sensitive English paragraph ready. Allow time for the first model load.
 2. **Account and image** — sign in to a demo account. Choose Image → Facial Deepfake Detection and use `ml/datasets/image/NHQ202604090002.jpg`, credited to NASA/Bill Ingalls. Explain the selected crop, actual score and pilot warning. Avoid promising a particular result.
 3. **Show abstention** — open Text Detection and submit “This example is deliberately short.” Show the missing score and the saved reason. Then try the passage below. Explain why an eligible passage can receive a score and still be inconclusive.
 
@@ -88,5 +88,5 @@ The most important result came from evaluation. Both original image models misse
 
    This is an illustrative demo input. Its score has not been measured. Read the result on screen.
 4. **Review** — open History → Details for the image. Point out the UTC timestamp, model revision and coordinates. Use Print / Save PDF to preview the report and cancel if no copy is needed.
-5. **Compare** — open Analytics, change the date range and distinguish completed, classified, inconclusive and failed counts. Finish with the [pilot report](PHASE12.md) and one limitation you would address next.
+5. **Compare** — open Analytics, change the date range and distinguish completed, classified, inconclusive and failed counts. Finish with the [pilot report](evaluation.md) and one limitation you would address next.
 

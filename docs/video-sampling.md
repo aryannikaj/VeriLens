@@ -1,6 +1,8 @@
-# Phase 5 · Sampled video faces
+# Sampled video faces
 
-Use the existing [PostgreSQL and account setup](PHASE3.md) and [Phase 4 facial weights](PHASE4.md). No schema migration or additional model is required. The project uses CPU inference locally.
+> Historical notes. For current setup, supported features and commands, use the [project README](../README.md).
+
+Use the existing [PostgreSQL and account setup](accounts.md) and [facial weights](image-detection.md). No schema migration or additional model is required. The project uses CPU inference locally.
 
 ## Start locally
 
@@ -25,7 +27,7 @@ POST /api/v1/detect/video accepts a bearer token and a single multipart file fie
 
 VIDEO_MAX_FRAMES defaults to 10, configurable from 1 to 10. FFmpeg decodes the first non-cover video stream and writes only the first encountered frame in each occupied equal time interval, scaled to fit 1280 × 1280. Timestamps come from presentation times relative to the first frame, in seconds. Sparse clips can yield fewer frames. Media subprocesses use fixed argument lists, restricted protocols, allocation and thread limits, and timeouts of 8 seconds for probing and 30 seconds for extraction. These checks cannot guarantee detection of every damaged packet.
 
-Only the largest suitable detected face per sample is scored by the existing Phase 4 pipeline. Other faces, audio and motion are excluded. Skipped frames have null scores and are omitted from the arithmetic mean. With no usable faces the mean is null. The score is uncalibrated and cannot establish authenticity. The small Phase 4 pilot missed generated portraits. VIDEO_SCORE_LOW_THRESHOLD and VIDEO_SCORE_HIGH_THRESHOLD can be set as an ordered pair between 0 and 1 for reporting only. Classification remains inconclusive pending independent video evaluation.
+Only the largest suitable detected face per sample is scored by the existing facial pipeline. Other faces, audio and motion are excluded. Skipped frames have null scores and are omitted from the arithmetic mean. With no usable faces the mean is null. The score is uncalibrated and cannot establish authenticity. The small Phase 4 pilot missed generated portraits. VIDEO_SCORE_LOW_THRESHOLD and VIDEO_SCORE_HIGH_THRESHOLD can be set as an ordered pair between 0 and 1 for reporting only. Classification remains inconclusive pending independent video evaluation.
 
 Validation errors before processing do not create scans. Once processing starts, failures are recorded as failed. Each owner can reopen their report with model revision, frame scores, counts, duration and elapsed time through History. Temporary media is removed on success and exceptions. The locally created test input is separate from uploads.
 
